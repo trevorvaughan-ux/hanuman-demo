@@ -37,6 +37,9 @@ EN_FIXES = (
 ES_FIXES = (
     (r"\b[Hh]oney\b", "Hani"),
     (r"\b[Jj]ani\b", "Hani"),
+    (r"\bpara te derecho\b", "Párate derecho"),
+    (r"\bde cuellos\b", "del cuello"),
+    (r"\bgato o vaca\b", "gato-vaca"),
     (r"\s+,", ","),
     (r"\s{2,}", " "),
 )
