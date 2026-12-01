@@ -1,0 +1,2141 @@
+{
+  "version": "2026-12-02.1",
+  "bases": [
+    "https://pebhikfbpgntedvbxqph.supabase.co/storage/v1/object/public/hani-board-test"
+  ],
+  "characters": {
+    "Hani": "Pixar-style 3D monkey, brown fur, cream belly, large round ears.",
+    "Gani": "Gray plush elephant, teal bow, cream sweater with teal trim. Approved character. SEL, breathing, and meditation videos are split between Hani and Gani."
+  },
+  "tools": [
+    {
+      "id": "balloon",
+      "name": "Balloon Breath",
+      "character": "Hani",
+      "en": {
+        "file": "balloon-breath-EN.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "balloon-breath-EN.vtt"
+      },
+      "es": {
+        "file": "balloon-breath-ES.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "balloon-breath-ES.vtt"
+      }
+    },
+    {
+      "id": "longout",
+      "name": "Long Breath Out",
+      "character": "Gani",
+      "en": {
+        "file": "long-breath-out-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "long-breath-out-EN.vtt"
+      },
+      "es": {
+        "file": "long-breath-out-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "long-breath-out-ES.vtt"
+      }
+    },
+    {
+      "id": "beebreath",
+      "name": "Bee Breath",
+      "character": "Gani",
+      "en": {
+        "file": "bee-breath-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "bee-breath-EN.vtt"
+      },
+      "es": {
+        "file": "bee-breath-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "bee-breath-ES.vtt"
+      }
+    },
+    {
+      "id": "lionsbreath",
+      "name": "Lion's Breath",
+      "character": "Gani",
+      "en": {
+        "file": "lions-breath-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "lions-breath-EN.vtt"
+      },
+      "es": {
+        "file": "lions-breath-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "lions-breath-ES.vtt"
+      }
+    },
+    {
+      "id": "bunnybreaths",
+      "name": "Bunny Breaths",
+      "character": "Gani",
+      "en": {
+        "file": "bunny-breaths-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "bunny-breaths-EN.vtt"
+      },
+      "es": {
+        "file": "bunny-breaths-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "bunny-breaths-ES.vtt"
+      }
+    },
+    {
+      "id": "snakebreath",
+      "name": "Snake Breath",
+      "character": "Gani",
+      "en": {
+        "file": "snake-breath-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "snake-breath-EN.vtt"
+      },
+      "es": {
+        "file": "snake-breath-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "snake-breath-ES.vtt"
+      }
+    },
+    {
+      "id": "starbreath",
+      "name": "Star Breath",
+      "character": "Gani",
+      "en": {
+        "file": "star-breath-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "star-breath-EN.vtt"
+      },
+      "es": {
+        "file": "star-breath-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "star-breath-ES.vtt"
+      }
+    },
+    {
+      "id": "starfishbreath",
+      "name": "Starfish Breath",
+      "character": "Gani",
+      "en": {
+        "file": "starfish-breath-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "starfish-breath-EN.vtt"
+      },
+      "es": {
+        "file": "starfish-breath-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "starfish-breath-ES.vtt"
+      }
+    },
+    {
+      "id": "candlebreath",
+      "name": "Candle Breath",
+      "character": "Gani",
+      "en": {
+        "file": "candle-breath-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "candle-breath-EN.vtt"
+      },
+      "es": {
+        "file": "candle-breath-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "candle-breath-ES.vtt"
+      }
+    },
+    {
+      "id": "volcanobreath",
+      "name": "Volcano Breath",
+      "character": "Gani",
+      "en": {
+        "file": "volcano-breath-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "volcano-breath-EN.vtt"
+      },
+      "es": {
+        "file": "volcano-breath-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "volcano-breath-ES.vtt"
+      }
+    },
+    {
+      "id": "oceanbreath",
+      "name": "Ocean Breath",
+      "character": "Gani",
+      "en": {
+        "file": "ocean-breath-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "ocean-breath-EN.vtt"
+      },
+      "es": {
+        "file": "ocean-breath-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "ocean-breath-ES.vtt"
+      }
+    },
+    {
+      "id": "hotcocoabreath",
+      "name": "Hot Cocoa Breath",
+      "character": "Gani",
+      "en": {
+        "file": "hot-cocoa-breath-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "hot-cocoa-breath-EN.vtt"
+      },
+      "es": {
+        "file": "hot-cocoa-breath-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "hot-cocoa-breath-ES.vtt"
+      }
+    },
+    {
+      "id": "forestwalkrest",
+      "name": "The Forest Walk",
+      "character": "Gani",
+      "en": {
+        "file": "the-forest-walk-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-forest-walk-EN.vtt"
+      },
+      "es": {
+        "file": "the-forest-walk-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-forest-walk-ES.vtt"
+      }
+    },
+    {
+      "id": "bodyscanmed",
+      "name": "Body Scan",
+      "character": "Gani",
+      "en": {
+        "file": "body-scan-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "body-scan-EN.vtt"
+      },
+      "es": {
+        "file": "body-scan-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "body-scan-ES.vtt"
+      }
+    },
+    {
+      "id": "kindwishesmed",
+      "name": "Kind Wishes",
+      "character": "Gani",
+      "en": {
+        "file": "kind-wishes-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "kind-wishes-EN.vtt"
+      },
+      "es": {
+        "file": "kind-wishes-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "kind-wishes-ES.vtt"
+      }
+    },
+    {
+      "id": "rainbowmed",
+      "name": "Rainbow Visualization",
+      "character": "Gani",
+      "en": {
+        "file": "rainbow-visualization-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "rainbow-visualization-EN.vtt"
+      },
+      "es": {
+        "file": "rainbow-visualization-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "rainbow-visualization-ES.vtt"
+      }
+    },
+    {
+      "id": "cloudwatchingmed",
+      "name": "Cloud Watching",
+      "character": "Gani",
+      "en": {
+        "file": "cloud-watching-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "cloud-watching-EN.vtt"
+      },
+      "es": {
+        "file": "cloud-watching-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "cloud-watching-ES.vtt"
+      }
+    },
+    {
+      "id": "gardengrowingmed",
+      "name": "Garden Growing",
+      "character": "Gani",
+      "en": {
+        "file": "garden-growing-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "garden-growing-EN.vtt"
+      },
+      "es": {
+        "file": "garden-growing-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "garden-growing-ES.vtt"
+      }
+    },
+    {
+      "id": "peacefulplacemed",
+      "name": "Peaceful Place",
+      "character": "Gani",
+      "en": {
+        "file": "peaceful-place-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "peaceful-place-EN.vtt"
+      },
+      "es": {
+        "file": "peaceful-place-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "peaceful-place-ES.vtt"
+      }
+    },
+    {
+      "id": "superherostrengthmed",
+      "name": "Superhero Strength",
+      "character": "Gani",
+      "en": {
+        "file": "superhero-strength-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "superhero-strength-EN.vtt"
+      },
+      "es": {
+        "file": "superhero-strength-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "superhero-strength-ES.vtt"
+      }
+    },
+    {
+      "id": "animalsafarimed",
+      "name": "Animal Safari",
+      "character": "Gani",
+      "en": {
+        "file": "animal-safari-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "animal-safari-EN.vtt"
+      },
+      "es": {
+        "file": "animal-safari-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "animal-safari-ES.vtt"
+      }
+    },
+    {
+      "id": "catcow",
+      "name": "Seated Cat-Cow",
+      "character": "Hani",
+      "en": {
+        "file": "seated-cat-cow-EN.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "seated-cat-cow-EN.vtt"
+      },
+      "es": {
+        "file": "seated-cat-cow-ES.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "seated-cat-cow-ES.vtt"
+      }
+    },
+    {
+      "id": "seatedtwist",
+      "name": "Gentle Seated Twist",
+      "character": "Hani",
+      "en": {
+        "file": "gentle-seated-twist-EN.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "gentle-seated-twist-EN.vtt"
+      },
+      "es": {
+        "file": "gentle-seated-twist-ES.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "gentle-seated-twist-ES.vtt"
+      }
+    },
+    {
+      "id": "eaglearms",
+      "name": "Eagle Arms",
+      "character": "Hani",
+      "en": {
+        "file": "eagle-arms-EN.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "eagle-arms-EN.vtt"
+      },
+      "es": {
+        "file": "eagle-arms-ES.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "eagle-arms-ES.vtt"
+      }
+    },
+    {
+      "id": "neckrolls",
+      "name": "Slow Neck Circles",
+      "character": "Hani",
+      "en": {
+        "file": "slow-neck-circles-EN.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "slow-neck-circles-EN.vtt"
+      },
+      "es": {
+        "file": "slow-neck-circles-ES.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "slow-neck-circles-ES.vtt"
+      }
+    },
+    {
+      "id": "seatedfold",
+      "name": "Seated Forward Fold",
+      "character": "Hani",
+      "en": {
+        "file": "seated-forward-fold-EN.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "seated-forward-fold-EN.vtt"
+      },
+      "es": {
+        "file": "seated-forward-fold-ES.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "seated-forward-fold-ES.vtt"
+      }
+    },
+    {
+      "id": "seatedfigure4",
+      "name": "Seated Figure-4",
+      "character": "Hani",
+      "en": {
+        "file": "seated-figure-4-EN.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "seated-figure-4-EN.vtt"
+      },
+      "es": {
+        "file": "seated-figure-4-ES.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "seated-figure-4-ES.vtt"
+      }
+    },
+    {
+      "id": "seatedsidebend",
+      "name": "Seated Side Bend",
+      "character": "Hani",
+      "en": {
+        "file": "seated-side-bend-EN.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "seated-side-bend-EN.vtt"
+      },
+      "es": {
+        "file": "seated-side-bend-ES.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "seated-side-bend-ES.vtt"
+      }
+    },
+    {
+      "id": "shoulderrolls",
+      "name": "Shoulder Rolls",
+      "character": "Hani",
+      "en": {
+        "file": "shoulder-rolls-EN.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "shoulder-rolls-EN.vtt"
+      },
+      "es": {
+        "file": "shoulder-rolls-ES.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "shoulder-rolls-ES.vtt"
+      }
+    },
+    {
+      "id": "wristfingerstretch",
+      "name": "Wrist & Finger Stretches",
+      "character": "Hani",
+      "en": {
+        "file": "wrist-and-finger-stretches-EN.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "wrist-and-finger-stretches-EN.vtt"
+      },
+      "es": {
+        "file": "wrist-and-finger-stretches-ES.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "wrist-and-finger-stretches-ES.vtt"
+      }
+    },
+    {
+      "id": "treepose",
+      "name": "Tree Pose",
+      "character": "Hani",
+      "en": {
+        "file": "Hani_Tree_Pose_EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "local": "assets/video/Hani_Tree_Pose_EN.mp4",
+        "vtt": "Hani_Tree_Pose_EN.vtt",
+        "vttLocal": "assets/video/Hani_Tree_Pose_EN.vtt"
+      },
+      "es": {
+        "file": "Hani_Tree_Pose_ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "local": "assets/video/Hani_Tree_Pose_ES.mp4",
+        "vtt": "Hani_Tree_Pose_ES.vtt",
+        "vttLocal": "assets/video/Hani_Tree_Pose_ES.vtt"
+      }
+    },
+    {
+      "id": "mountainpose",
+      "name": "Mountain Pose",
+      "character": "Hani",
+      "en": {
+        "file": "Hani_Mountain_Pose_EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "local": "assets/video/Hani_Mountain_Pose_EN.mp4",
+        "vtt": "Hani_Mountain_Pose_EN.vtt",
+        "vttLocal": "assets/video/Hani_Mountain_Pose_EN.vtt"
+      },
+      "es": {
+        "file": "Hani_Mountain_Pose_ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "local": "assets/video/Hani_Mountain_Pose_ES.mp4",
+        "vtt": "Hani_Mountain_Pose_ES.vtt",
+        "vttLocal": "assets/video/Hani_Mountain_Pose_ES.vtt"
+      }
+    },
+    {
+      "id": "chairpose",
+      "name": "Chair Pose",
+      "character": "Hani",
+      "en": {
+        "file": "Hani_Chair_Pose_EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "local": "assets/video/Hani_Chair_Pose_EN.mp4",
+        "vtt": "Hani_Chair_Pose_EN.vtt",
+        "vttLocal": "assets/video/Hani_Chair_Pose_EN.vtt"
+      },
+      "es": {
+        "file": "Hani_Chair_Pose_ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "local": "assets/video/Hani_Chair_Pose_ES.mp4",
+        "vtt": "Hani_Chair_Pose_ES.vtt",
+        "vttLocal": "assets/video/Hani_Chair_Pose_ES.vtt"
+      }
+    },
+    {
+      "id": "standingfold",
+      "name": "Standing Forward Fold",
+      "character": "Hani",
+      "en": {
+        "file": "standing-forward-fold-EN.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "standing-forward-fold-EN.vtt"
+      },
+      "es": {
+        "file": "standing-forward-fold-ES.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "standing-forward-fold-ES.vtt"
+      }
+    },
+    {
+      "id": "standingsidestretch",
+      "name": "Standing Side Stretch",
+      "character": "Hani",
+      "en": {
+        "file": "standing-side-stretch-EN.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "standing-side-stretch-EN.vtt"
+      },
+      "es": {
+        "file": "standing-side-stretch-ES.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "standing-side-stretch-ES.vtt"
+      }
+    },
+    {
+      "id": "standingcatcow",
+      "name": "Standing Cat-Cow",
+      "character": "Hani",
+      "en": {
+        "file": "standing-cat-cow-EN.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "standing-cat-cow-EN.vtt"
+      },
+      "es": {
+        "file": "standing-cat-cow-ES.mp4",
+        "paths": [
+          "z12026/masters"
+        ],
+        "vtt": "standing-cat-cow-ES.vtt"
+      }
+    },
+    {
+      "id": "airplanepose",
+      "name": "Airplane Pose (desk-supported)",
+      "character": "Hani",
+      "en": {
+        "file": "airplane-pose-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "airplane-pose-EN.vtt"
+      },
+      "es": {
+        "file": "airplane-pose-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "airplane-pose-ES.vtt"
+      }
+    },
+    {
+      "id": "nameit",
+      "name": "Name It to Tame It",
+      "character": "Hani",
+      "en": {
+        "file": "hani_name_it_EN_v2.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "local": "assets/video/hani_name_it_EN_v2.mp4",
+        "vtt": "hani_name_it_EN_v2.vtt",
+        "vttLocal": "assets/video/hani_name_it_EN_v2.vtt"
+      },
+      "es": {
+        "file": "hani_name_it_ES_v2.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "local": "assets/video/hani_name_it_ES_v2.mp4",
+        "vtt": "hani_name_it_ES_v2.vtt",
+        "vttLocal": "assets/video/hani_name_it_ES_v2.vtt"
+      }
+    },
+    {
+      "id": "grounding54321",
+      "name": "5-4-3-2-1 Grounding",
+      "character": "Gani",
+      "en": {
+        "file": "grounding-54321-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "grounding-54321-EN.vtt"
+      },
+      "es": {
+        "file": "grounding-54321-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "grounding-54321-ES.vtt"
+      }
+    },
+    {
+      "id": "gratitude3",
+      "name": "Gratitude Three",
+      "character": "Hani",
+      "en": {
+        "file": "Hani_Gratitude_Three_EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "local": "assets/video/Hani_Gratitude_Three_EN.mp4",
+        "vtt": "Hani_Gratitude_Three_EN.vtt",
+        "vttLocal": "assets/video/Hani_Gratitude_Three_EN.vtt"
+      },
+      "es": {
+        "file": "Hani_Gratitude_Three_ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "local": "assets/video/Hani_Gratitude_Three_ES.mp4",
+        "vtt": "Hani_Gratitude_Three_ES.vtt",
+        "vttLocal": "assets/video/Hani_Gratitude_Three_ES.vtt"
+      }
+    },
+    {
+      "id": "cozyplace",
+      "name": "My Cozy Place",
+      "character": "Gani",
+      "en": {
+        "file": "cozy-place-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "cozy-place-EN.vtt",
+        "vttLocal": "assets/video/cozy-place-EN.vtt"
+      },
+      "es": {
+        "file": "cozy-place-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "cozy-place-ES.vtt",
+        "vttLocal": "assets/video/cozy-place-ES.vtt"
+      }
+    },
+    {
+      "id": "wallpush",
+      "name": "Heavy Work Reset",
+      "character": "Hani",
+      "en": {
+        "file": "hani_heavy_work_reset_EN_v2.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "local": "assets/video/hani_heavy_work_reset_EN_v2.mp4",
+        "vtt": "hani_heavy_work_reset_EN_v2.vtt",
+        "vttLocal": "assets/video/hani_heavy_work_reset_EN_v2.vtt"
+      },
+      "es": {
+        "file": "hani_heavy_work_reset_ES_v2.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "local": "assets/video/hani_heavy_work_reset_ES_v2.mp4",
+        "vtt": "hani_heavy_work_reset_ES_v2.vtt",
+        "vttLocal": "assets/video/hani_heavy_work_reset_ES_v2.vtt"
+      }
+    },
+    {
+      "id": "problem4",
+      "name": "The Problem-Solving Four",
+      "character": "Hani",
+      "en": {
+        "file": "problem-solving-four-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "problem-solving-four-EN.vtt"
+      },
+      "es": {
+        "file": "problem-solving-four-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "problem-solving-four-ES.vtt"
+      }
+    },
+    {
+      "id": "bodydetective",
+      "name": "Body Detective",
+      "character": "Hani",
+      "en": {
+        "file": "body-detective-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "body-detective-EN.vtt"
+      },
+      "es": {
+        "file": "body-detective-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "body-detective-ES.vtt"
+      }
+    },
+    {
+      "id": "kindwords",
+      "name": "Kind Words to Myself",
+      "character": "Hani",
+      "en": {
+        "file": "Hani_Kind_Words_To_Myself_EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "local": "assets/video/Hani_Kind_Words_To_Myself_EN.mp4",
+        "vtt": "Hani_Kind_Words_To_Myself_EN.vtt",
+        "vttLocal": "assets/video/Hani_Kind_Words_To_Myself_EN.vtt"
+      },
+      "es": {
+        "file": "Hani_Kind_Words_To_Myself_ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "local": "assets/video/Hani_Kind_Words_To_Myself_ES.mp4",
+        "vtt": "Hani_Kind_Words_To_Myself_ES.vtt",
+        "vttLocal": "assets/video/Hani_Kind_Words_To_Myself_ES.vtt"
+      }
+    },
+    {
+      "id": "volcanoplan",
+      "name": "The Volcano Plan",
+      "character": "Hani",
+      "en": {
+        "file": "volcano-plan-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "volcano-plan-EN.vtt"
+      },
+      "es": {
+        "file": "volcano-plan-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "volcano-plan-ES.vtt"
+      }
+    },
+    {
+      "id": "worrybox",
+      "name": "The Worry Box",
+      "character": "Hani",
+      "en": {
+        "file": "worry-box-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "worry-box-EN.vtt"
+      },
+      "es": {
+        "file": "worry-box-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "worry-box-ES.vtt"
+      }
+    },
+    {
+      "id": "lettinggo",
+      "name": "The Letting-Go Leaf",
+      "character": "Hani",
+      "en": {
+        "file": "letting-go-leaf-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "letting-go-leaf-EN.vtt"
+      },
+      "es": {
+        "file": "letting-go-leaf-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "letting-go-leaf-ES.vtt"
+      }
+    },
+    {
+      "id": "intheirshoes",
+      "name": "In Their Shoes",
+      "character": "Hani",
+      "en": {
+        "file": "in-their-shoes-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "in-their-shoes-EN.vtt"
+      },
+      "es": {
+        "file": "in-their-shoes-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "in-their-shoes-ES.vtt"
+      }
+    },
+    {
+      "id": "kindnessdetective",
+      "name": "Kindness Detective",
+      "character": "Hani",
+      "en": {
+        "file": "kindness-detective-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "kindness-detective-EN.vtt"
+      },
+      "es": {
+        "file": "kindness-detective-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "kindness-detective-ES.vtt"
+      }
+    },
+    {
+      "id": "listeninggame",
+      "name": "The Listening Game",
+      "character": "Hani",
+      "en": {
+        "file": "the-listening-game-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-listening-game-EN.vtt"
+      },
+      "es": {
+        "file": "the-listening-game-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-listening-game-ES.vtt"
+      }
+    },
+    {
+      "id": "repairkit",
+      "name": "The Repair Kit",
+      "character": "Hani",
+      "en": {
+        "file": "the-repair-kit-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-repair-kit-EN.vtt"
+      },
+      "es": {
+        "file": "the-repair-kit-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-repair-kit-ES.vtt"
+      }
+    },
+    {
+      "id": "braveenough",
+      "name": "Brave Enough to Ask",
+      "character": "Hani",
+      "en": {
+        "file": "brave-enough-to-ask-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "brave-enough-to-ask-EN.vtt"
+      },
+      "es": {
+        "file": "brave-enough-to-ask-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "brave-enough-to-ask-ES.vtt"
+      }
+    },
+    {
+      "id": "bravevoice",
+      "name": "My Brave Voice",
+      "character": "Hani",
+      "en": {
+        "file": "my-brave-voice-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "my-brave-voice-EN.vtt"
+      },
+      "es": {
+        "file": "my-brave-voice-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "my-brave-voice-ES.vtt"
+      }
+    },
+    {
+      "id": "theripple",
+      "name": "The Ripple",
+      "character": "Hani",
+      "en": {
+        "file": "the-ripple-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-ripple-EN.vtt"
+      },
+      "es": {
+        "file": "the-ripple-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-ripple-ES.vtt"
+      }
+    },
+    {
+      "id": "energygrid",
+      "name": "The Energy Grid",
+      "character": "Hani",
+      "en": {
+        "file": "the-energy-grid-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-energy-grid-EN.vtt"
+      },
+      "es": {
+        "file": "the-energy-grid-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-energy-grid-ES.vtt"
+      }
+    },
+    {
+      "id": "meetyourbrain",
+      "name": "Meet Your Brain",
+      "character": "Gani",
+      "en": {
+        "file": "meet-your-brain-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "meet-your-brain-EN.vtt"
+      },
+      "es": {
+        "file": "meet-your-brain-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "meet-your-brain-ES.vtt"
+      }
+    },
+    {
+      "id": "stopandgo",
+      "name": "Stop and Go Brain Builder",
+      "character": "Gani",
+      "en": {
+        "file": "stop-and-go-brain-builder-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "stop-and-go-brain-builder-EN.vtt"
+      },
+      "es": {
+        "file": "stop-and-go-brain-builder-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "stop-and-go-brain-builder-ES.vtt"
+      }
+    },
+    {
+      "id": "bystander",
+      "name": "Bullying Bystander Power Moves",
+      "character": "Gani",
+      "en": {
+        "file": "bullying-bystander-power-moves-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "bullying-bystander-power-moves-EN.vtt"
+      },
+      "es": {
+        "file": "bullying-bystander-power-moves-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "bullying-bystander-power-moves-ES.vtt"
+      }
+    },
+    {
+      "id": "bigfeelingdetective",
+      "name": "Big Feeling Detective",
+      "character": "Gani",
+      "en": {
+        "file": "big-feeling-detective-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "big-feeling-detective-EN.vtt"
+      },
+      "es": {
+        "file": "big-feeling-detective-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "big-feeling-detective-ES.vtt"
+      }
+    },
+    {
+      "id": "digitaldrain",
+      "name": "Digital Drain Reflection",
+      "character": "Gani",
+      "en": {
+        "file": "digital-drain-reflection-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "digital-drain-reflection-EN.vtt"
+      },
+      "es": {
+        "file": "digital-drain-reflection-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "digital-drain-reflection-ES.vtt"
+      }
+    },
+    {
+      "id": "worryvsreal",
+      "name": "Worry vs. Real",
+      "character": "Gani",
+      "en": {
+        "file": "worry-vs-real-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "worry-vs-real-EN.vtt"
+      },
+      "es": {
+        "file": "worry-vs-real-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "worry-vs-real-ES.vtt"
+      }
+    },
+    {
+      "id": "strengthsspotlight",
+      "name": "Strengths Spotlight",
+      "character": "Gani",
+      "en": {
+        "file": "strengths-spotlight-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "strengths-spotlight-EN.vtt"
+      },
+      "es": {
+        "file": "strengths-spotlight-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "strengths-spotlight-ES.vtt"
+      }
+    },
+    {
+      "id": "emotionweather",
+      "name": "Emotion Weather Report",
+      "character": "Gani",
+      "en": {
+        "file": "emotion-weather-report-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "emotion-weather-report-EN.vtt"
+      },
+      "es": {
+        "file": "emotion-weather-report-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "emotion-weather-report-ES.vtt"
+      }
+    },
+    {
+      "id": "valuescompass",
+      "name": "My Values Compass",
+      "character": "Gani",
+      "en": {
+        "file": "my-values-compass-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "my-values-compass-EN.vtt"
+      },
+      "es": {
+        "file": "my-values-compass-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "my-values-compass-ES.vtt"
+      }
+    },
+    {
+      "id": "confidencebuilder",
+      "name": "Confidence Builder",
+      "character": "Gani",
+      "en": {
+        "file": "confidence-builder-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "confidence-builder-EN.vtt"
+      },
+      "es": {
+        "file": "confidence-builder-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "confidence-builder-ES.vtt"
+      }
+    },
+    {
+      "id": "growthmindsetyet",
+      "name": "Growth Mindset: The Word YET",
+      "character": "Gani",
+      "en": {
+        "file": "growth-mindset-the-word-yet-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "growth-mindset-the-word-yet-EN.vtt"
+      },
+      "es": {
+        "file": "growth-mindset-the-word-yet-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "growth-mindset-the-word-yet-ES.vtt"
+      }
+    },
+    {
+      "id": "disappointmentreset",
+      "name": "Disappointment Reset",
+      "character": "Gani",
+      "en": {
+        "file": "disappointment-reset-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "disappointment-reset-EN.vtt"
+      },
+      "es": {
+        "file": "disappointment-reset-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "disappointment-reset-ES.vtt"
+      }
+    },
+    {
+      "id": "testdaycalm",
+      "name": "Test Day Calm-Down",
+      "character": "Gani",
+      "en": {
+        "file": "test-day-calm-down-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "test-day-calm-down-EN.vtt"
+      },
+      "es": {
+        "file": "test-day-calm-down-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "test-day-calm-down-ES.vtt"
+      }
+    },
+    {
+      "id": "facialfeelings",
+      "name": "Facial Feelings Detective",
+      "character": "Gani",
+      "en": {
+        "file": "facial-feelings-detective-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "facial-feelings-detective-EN.vtt"
+      },
+      "es": {
+        "file": "facial-feelings-detective-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "facial-feelings-detective-ES.vtt"
+      }
+    },
+    {
+      "id": "communityhelper",
+      "name": "Community Helper Gratitude",
+      "character": "Gani",
+      "en": {
+        "file": "community-helper-gratitude-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "community-helper-gratitude-EN.vtt"
+      },
+      "es": {
+        "file": "community-helper-gratitude-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "community-helper-gratitude-ES.vtt"
+      }
+    },
+    {
+      "id": "differentnotless",
+      "name": "Different, Not Less",
+      "character": "Gani",
+      "en": {
+        "file": "different-not-less-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "different-not-less-EN.vtt"
+      },
+      "es": {
+        "file": "different-not-less-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "different-not-less-ES.vtt"
+      }
+    },
+    {
+      "id": "turntaking",
+      "name": "Turn-Taking Trainer",
+      "character": "Gani",
+      "en": {
+        "file": "turn-taking-trainer-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "turn-taking-trainer-EN.vtt"
+      },
+      "es": {
+        "file": "turn-taking-trainer-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "turn-taking-trainer-ES.vtt"
+      }
+    },
+    {
+      "id": "teamplayer",
+      "name": "Team Player Toolkit",
+      "character": "Gani",
+      "en": {
+        "file": "team-player-toolkit-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "team-player-toolkit-EN.vtt"
+      },
+      "es": {
+        "file": "team-player-toolkit-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "team-player-toolkit-ES.vtt"
+      }
+    },
+    {
+      "id": "sayingsorry",
+      "name": "Saying Sorry and Meaning It",
+      "character": "Gani",
+      "en": {
+        "file": "saying-sorry-and-meaning-it-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "saying-sorry-and-meaning-it-EN.vtt"
+      },
+      "es": {
+        "file": "saying-sorry-and-meaning-it-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "saying-sorry-and-meaning-it-ES.vtt"
+      }
+    },
+    {
+      "id": "includesomeonenew",
+      "name": "Include Someone New",
+      "character": "Gani",
+      "en": {
+        "file": "include-someone-new-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "include-someone-new-EN.vtt"
+      },
+      "es": {
+        "file": "include-someone-new-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "include-someone-new-ES.vtt"
+      }
+    },
+    {
+      "id": "ruleshavereasons",
+      "name": "Rules Have Reasons",
+      "character": "Gani",
+      "en": {
+        "file": "rules-have-reasons-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "rules-have-reasons-EN.vtt"
+      },
+      "es": {
+        "file": "rules-have-reasons-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "rules-have-reasons-ES.vtt"
+      }
+    },
+    {
+      "id": "fairnesscheck",
+      "name": "The Fairness Check",
+      "character": "Gani",
+      "en": {
+        "file": "the-fairness-check-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-fairness-check-EN.vtt"
+      },
+      "es": {
+        "file": "the-fairness-check-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-fairness-check-ES.vtt"
+      }
+    },
+    {
+      "id": "goalladder",
+      "name": "Goal Setting Ladder",
+      "character": "Gani",
+      "en": {
+        "file": "goal-setting-ladder-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "goal-setting-ladder-EN.vtt"
+      },
+      "es": {
+        "file": "goal-setting-ladder-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "goal-setting-ladder-ES.vtt"
+      }
+    },
+    {
+      "id": "planbswitch",
+      "name": "The Plan B Switch",
+      "character": "Gani",
+      "en": {
+        "file": "the-plan-b-switch-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-plan-b-switch-EN.vtt"
+      },
+      "es": {
+        "file": "the-plan-b-switch-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-plan-b-switch-ES.vtt"
+      }
+    },
+    {
+      "id": "taskstarter",
+      "name": "The Task Starter",
+      "character": "Gani",
+      "en": {
+        "file": "the-task-starter-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-task-starter-EN.vtt"
+      },
+      "es": {
+        "file": "the-task-starter-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-task-starter-ES.vtt"
+      }
+    },
+    {
+      "id": "morningbridge",
+      "name": "The Morning Bridge",
+      "character": "Gani",
+      "en": {
+        "file": "the-morning-bridge-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-morning-bridge-EN.vtt"
+      },
+      "es": {
+        "file": "the-morning-bridge-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-morning-bridge-ES.vtt"
+      }
+    },
+    {
+      "id": "recessreset",
+      "name": "Recess-to-Desk Reset",
+      "character": "Hani",
+      "en": {
+        "file": "recess-to-desk-reset-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "local": "assets/video/recess-to-desk-reset-EN.mp4",
+        "vtt": "recess-to-desk-reset-EN.vtt",
+        "vttLocal": "assets/video/recess-to-desk-reset-EN.vtt"
+      },
+      "es": {
+        "file": "recess-to-desk-reset-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "local": "assets/video/recess-to-desk-reset-ES.mp4",
+        "vtt": "recess-to-desk-reset-ES.vtt",
+        "vttLocal": "assets/video/recess-to-desk-reset-ES.vtt"
+      }
+    },
+    {
+      "id": "sensoryoverload",
+      "name": "The Sensory Overload Reset",
+      "character": "Gani",
+      "en": {
+        "file": "the-sensory-overload-reset-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-sensory-overload-reset-EN.vtt"
+      },
+      "es": {
+        "file": "the-sensory-overload-reset-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-sensory-overload-reset-ES.vtt"
+      }
+    },
+    {
+      "id": "strategymatch",
+      "name": "The Strategy Matchmaker",
+      "character": "Gani",
+      "en": {
+        "file": "the-strategy-matchmaker-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-strategy-matchmaker-EN.vtt"
+      },
+      "es": {
+        "file": "the-strategy-matchmaker-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-strategy-matchmaker-ES.vtt"
+      }
+    },
+    {
+      "id": "istatement",
+      "name": "The I-Statement Builder",
+      "character": "Gani",
+      "en": {
+        "file": "the-i-statement-builder-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-i-statement-builder-EN.vtt"
+      },
+      "es": {
+        "file": "the-i-statement-builder-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-i-statement-builder-ES.vtt"
+      }
+    },
+    {
+      "id": "bigchangemap",
+      "name": "The Big Change Map",
+      "character": "Gani",
+      "en": {
+        "file": "the-big-change-map-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-big-change-map-EN.vtt"
+      },
+      "es": {
+        "file": "the-big-change-map-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-big-change-map-ES.vtt"
+      }
+    },
+    {
+      "id": "invisiblestring",
+      "name": "The Invisible String",
+      "character": "Gani",
+      "en": {
+        "file": "the-invisible-string-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-invisible-string-EN.vtt"
+      },
+      "es": {
+        "file": "the-invisible-string-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-invisible-string-ES.vtt"
+      }
+    },
+    {
+      "id": "grouptextpause",
+      "name": "The Group Chat Pause",
+      "character": "Gani",
+      "en": {
+        "file": "the-group-chat-pause-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-group-chat-pause-EN.vtt"
+      },
+      "es": {
+        "file": "the-group-chat-pause-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-group-chat-pause-ES.vtt"
+      }
+    },
+    {
+      "id": "classcharter",
+      "name": "Our Classroom Charter",
+      "character": "Gani",
+      "en": {
+        "file": "our-classroom-charter-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "our-classroom-charter-EN.vtt"
+      },
+      "es": {
+        "file": "our-classroom-charter-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "our-classroom-charter-ES.vtt"
+      }
+    },
+    {
+      "id": "sizeproblem",
+      "name": "Size of the Problem vs. Size of the Reaction",
+      "character": "Gani",
+      "en": {
+        "file": "size-of-the-problem-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "size-of-the-problem-EN.vtt"
+      },
+      "es": {
+        "file": "size-of-the-problem-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "size-of-the-problem-ES.vtt"
+      }
+    },
+    {
+      "id": "triggertracker",
+      "name": "My Trigger Tracker",
+      "character": "Gani",
+      "en": {
+        "file": "my-trigger-tracker-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "my-trigger-tracker-EN.vtt"
+      },
+      "es": {
+        "file": "my-trigger-tracker-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "my-trigger-tracker-ES.vtt"
+      }
+    },
+    {
+      "id": "neednamer",
+      "name": "The Need Namer",
+      "character": "Gani",
+      "en": {
+        "file": "the-need-namer-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-need-namer-EN.vtt"
+      },
+      "es": {
+        "file": "the-need-namer-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-need-namer-ES.vtt"
+      }
+    },
+    {
+      "id": "independencespark",
+      "name": "The Independence Spark",
+      "character": "Gani",
+      "en": {
+        "file": "the-independence-spark-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-independence-spark-EN.vtt"
+      },
+      "es": {
+        "file": "the-independence-spark-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-independence-spark-ES.vtt"
+      }
+    },
+    {
+      "id": "personalbubble",
+      "name": "The Personal Bubble",
+      "character": "Gani",
+      "en": {
+        "file": "the-personal-bubble-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-personal-bubble-EN.vtt"
+      },
+      "es": {
+        "file": "the-personal-bubble-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-personal-bubble-ES.vtt"
+      }
+    },
+    {
+      "id": "beautifuloops",
+      "name": "The Beautiful Oops",
+      "character": "Gani",
+      "en": {
+        "file": "the-beautiful-oops-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-beautiful-oops-EN.vtt"
+      },
+      "es": {
+        "file": "the-beautiful-oops-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-beautiful-oops-ES.vtt"
+      }
+    },
+    {
+      "id": "friendlyno",
+      "name": "The Friendly No",
+      "character": "Gani",
+      "en": {
+        "file": "the-friendly-no-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-friendly-no-EN.vtt"
+      },
+      "es": {
+        "file": "the-friendly-no-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-friendly-no-ES.vtt"
+      }
+    },
+    {
+      "id": "focusfuel",
+      "name": "Focus Fuel Gauge",
+      "character": "Gani",
+      "en": {
+        "file": "focus-fuel-gauge-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "focus-fuel-gauge-EN.vtt"
+      },
+      "es": {
+        "file": "focus-fuel-gauge-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "focus-fuel-gauge-ES.vtt"
+      }
+    },
+    {
+      "id": "roomreader",
+      "name": "The Room Reader",
+      "character": "Gani",
+      "en": {
+        "file": "the-room-reader-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-room-reader-EN.vtt"
+      },
+      "es": {
+        "file": "the-room-reader-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-room-reader-ES.vtt"
+      }
+    },
+    {
+      "id": "pressurepause",
+      "name": "Peer Pressure Pause Button",
+      "character": "Gani",
+      "en": {
+        "file": "peer-pressure-pause-button-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "peer-pressure-pause-button-EN.vtt"
+      },
+      "es": {
+        "file": "peer-pressure-pause-button-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "peer-pressure-pause-button-ES.vtt"
+      }
+    },
+    {
+      "id": "thereset",
+      "name": "The Reset",
+      "character": "Hani",
+      "en": {
+        "file": "the-reset-EN.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-reset-EN.vtt"
+      },
+      "es": {
+        "file": "the-reset-ES.mp4",
+        "paths": [
+          "z12026/padded",
+          ""
+        ],
+        "vtt": "the-reset-ES.vtt"
+      }
+    }
+  ]
+}

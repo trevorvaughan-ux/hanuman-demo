@@ -1,0 +1,30 @@
+# Nightly media check. GitHub runs `schedule` only from the default branch.
+# This file is committed on the inspection branch and is not merged to main
+# from this change. Until it is on main, run it with workflow_dispatch.
+name: media-nightly
+
+on:
+  schedule:
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: HEAD every media URL and sample the 5s still
+        run: python3 tools/media-check/check_media.py --report media-check-report.json
+      - name: Publish the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: media-check-report
+          path: media-check-report.json
+          if-no-files-found: warn
