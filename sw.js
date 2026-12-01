@@ -1,7 +1,7 @@
 // Hani by HudsonSeed — service worker
 // Caches the app shell so the app opens instantly and works offline after first load.
 // Never caches Supabase requests (auth/data must always be live).
-const CACHE_NAME = 'hani-shell-v2';
+const CACHE_NAME = 'hani-shell-v3';
 const SHELL_FILES = [
   'hanuman-menu.html',
   'whiteboard.html',
@@ -38,8 +38,13 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // Never intercept Supabase (auth, data, RPC) — always go to network.
+  // Never intercept Supabase (auth, data, media) — always go to network.
   if (url.hostname.endsWith('supabase.co')) return;
+
+  // Video, audio, and captions are too large for the Cache API and must not
+  // be pinned per browser. A school iPad that cached the library would fill
+  // its quota and then fail later tools.
+  if (/\.(mp4|webm|m4v|m4a|mp3|vtt)(\?|$)/i.test(url.pathname)) return;
 
   // Only handle GET requests for same-origin shell files.
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
