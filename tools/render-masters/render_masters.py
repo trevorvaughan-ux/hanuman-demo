@@ -368,26 +368,37 @@ def render_one(tool: Tool, lang: str, src_root: Path, out_dir: Path, work_root: 
     return dest
 
 
-def silence_edges(path: Path) -> tuple[float, float]:
-    """Leading and trailing silence, noise floor -40 dB."""
+def _silence_log(path: Path, start: float, span: float) -> tuple[list[float], list[float]]:
     proc = subprocess.run(
-        ["ffmpeg", "-i", str(path), "-af", "silencedetect=noise=-40dB:d=0.15", "-f", "null", "-"],
+        [
+            "ffmpeg", "-ss", f"{start:.3f}", "-t", f"{span:.3f}", "-i", str(path),
+            "-af", "silencedetect=noise=-40dB:d=0.15", "-f", "null", "-",
+        ],
         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=ffmpeg_env(),
     )
     starts: list[float] = []
     ends: list[float] = []
     for line in proc.stderr.splitlines():
         if "silence_start:" in line:
-            starts.append(float(line.split("silence_start:")[1].strip()))
+            starts.append(start + float(line.split("silence_start:")[1].strip()))
         elif "silence_end:" in line:
-            ends.append(float(line.split("silence_end:")[1].split("|")[0].strip()))
+            ends.append(start + float(line.split("silence_end:")[1].split("|")[0].strip()))
+    return starts, ends
+
+
+def silence_edges(path: Path) -> tuple[float, float]:
+    """Leading and trailing silence, noise floor -40 dB. Only the ends are decoded."""
     dur = probe_duration(path)
-    lead = ends[0] if starts and starts[0] <= 0.05 and ends else 0.0
+    span = min(8.0, dur)
+    starts, ends = _silence_log(path, 0.0, span)
+    lead = ends[0] if starts and starts[0] <= 0.08 and ends else (span if starts and not ends else 0.0)
+    tail_starts, tail_ends = _silence_log(path, max(0.0, dur - span), span)
     trail = 0.0
-    if starts and starts[-1] > dur - 8 and (not ends or ends[-1] < starts[-1]):
-        trail = dur - starts[-1]
-    elif starts and ends and starts[-1] > ends[-1] and starts[-1] > dur - 8:
-        trail = dur - starts[-1]
+    if tail_starts:
+        last = tail_starts[-1]
+        closed = [end for end in tail_ends if end > last + 0.05]
+        if not closed:
+            trail = dur - last
     return lead, trail
 
 
