@@ -1,7 +1,7 @@
 // Hani by HudsonSeed — service worker
 // Caches the app shell so the app opens instantly and works offline after first load.
 // Never caches Supabase requests (auth/data must always be live).
-const CACHE_NAME = 'hani-shell-v2';
+const CACHE_NAME = 'hani-shell-v3';
 const SHELL_FILES = [
   'hanuman-menu.html',
   'whiteboard.html',
