@@ -1728,9 +1728,10 @@
     var delay=Math.min(8000,Math.max(3500,item.intro.length*55));
     medRemain=item.lines.reduce(function(a,l){return a+l.hold;},0)+Math.round(delay/1000);
     timerEl.textContent=fmt(medRemain);
-    say(item.intro);
+    var hasRealVideo=!!(item.video&&item.video.indexOf("Hanuman_Triangle_Pose_Classroom_FINAL.mp4")===-1);
+    if(!hasRealVideo) say(item.intro);
     medTick=setInterval(function(){medRemain=Math.max(0,medRemain-1);timerEl.textContent=fmt(medRemain);},1000);
-    medTimeouts.push(setTimeout(function(){ if(medActive) playLine(item,0); }, delay));
+    if(!hasRealVideo) medTimeouts.push(setTimeout(function(){ if(medActive) playLine(item,0); }, delay));
   }
 
   var hanumanModal=document.getElementById("hanumanModal"), hanumanVideo=document.getElementById("hanumanVideo"); function haniLangBar(item){ var b=document.getElementById("haniLangBar"); if(!b){ b=document.createElement("div"); b.id="haniLangBar"; b.style.cssText="text-align:center;margin:6px 0;"; hanumanVideo.parentNode.insertBefore(b,hanumanVideo.nextSibling);} if(!item||!item.videoEs){ b.style.display="none"; return;} b.style.display="block"; b.innerHTML=""; [["EN","English"],["ES","Español"]].forEach(function(l){ var x=document.createElement("button"); x.type="button"; x.textContent=l[1]; x.style.cssText="margin:0 4px;padding:6px 14px;border-radius:16px;border:1px solid #2F6B6E;cursor:pointer;background:"+((item.__lang||"EN")===l[0]?"#2F6B6E;color:#fff":"#fff;color:#2F6B6E"); x.onclick=function(ev){ ev.stopPropagation(); item.__lang=l[0]; showHaniVideo(null,item); }; b.appendChild(x); }); }
