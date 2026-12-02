@@ -19,7 +19,7 @@ jobs:
           python-version: "3.12"
       - name: Install ffmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - name: HEAD every media URL and sample the 5s still
+      - name: GET every media URL and sample the 5s still
         run: python3 tools/media-check/check_media.py --report media-check-report.json
       - name: Publish the report
         if: always()

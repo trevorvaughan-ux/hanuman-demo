@@ -73,18 +73,9 @@
       langs.forEach(function (lang) {
         var block = tool[lang];
         if (!block) return;
-        var bases = doc.bases || [];
         ["file", "vtt"].forEach(function (kind) {
-          var filename = kind === "vtt" ? block.vtt : block.file;
-          if (!filename) return;
-          var urls = [];
-          (block.paths || [""]).forEach(function (prefix) {
-            bases.forEach(function (base) {
-              urls.push(HaniMedia.joinUrl(base, prefix, filename));
-            });
-          });
-          var local = kind === "vtt" ? block.vttLocal : block.local;
-          if (local) urls.push(local);
+          var urls = HaniMedia.urlsFor(block, kind);
+          if (!urls.length) return;
           jobs.push({ id: tool.id, name: tool.name, lang: lang, kind: kind, urls: urls });
         });
       });
@@ -100,9 +91,15 @@
   }
 
   function headLength(url) {
-    return fetch(url, { method: "HEAD", cache: "no-store" }).then(function (response) {
-      if (!response.ok) return null;
-      return Number(response.headers.get("Content-Length")) || 0;
+    return fetch(url, { method: "GET", headers: { Range: "bytes=0-0" }, cache: "no-store" }).then(function (response) {
+      if (!(response.ok || response.status === 206)) {
+        if (response.body && response.body.cancel) response.body.cancel();
+        return null;
+      }
+      var range = response.headers.get("Content-Range") || "";
+      var total = Number(range.split("/")[1]) || Number(response.headers.get("Content-Length")) || 0;
+      if (response.body && response.body.cancel) response.body.cancel();
+      return total;
     }).catch(function () { return null; });
   }
 
@@ -300,13 +297,7 @@
           function hasLang(lang) {
             var block = tool[lang];
             if (!block || !block.file) return Promise.resolve(false);
-            var urls = [];
-            (doc.bases || []).forEach(function (base) {
-              (block.paths || [""]).forEach(function (prefix) {
-                urls.push(HaniMedia.joinUrl(base, prefix, block.file));
-              });
-            });
-            if (block.local) urls.push(block.local);
+            var urls = HaniMedia.urlsFor(block, "file");
             return urls.reduce(function (prev, url) {
               return prev.then(function (found) { return found || cacheMatch(url); });
             }, Promise.resolve(false));

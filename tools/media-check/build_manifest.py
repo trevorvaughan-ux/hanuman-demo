@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 BOARD = ROOT / "whiteboard.html"
 OUT = ROOT / "media" / "board-media.json"
+VERSION = "2026-12-02.2"
 CDN = "https://pebhikfbpgntedvbxqph.supabase.co/storage/v1/object/public/hani-board-test"
 
 # Gani is the bow-wearing elephant. These stems are her videos.
@@ -71,6 +72,25 @@ def describe(url: str) -> dict[str, object] | None:
     return out
 
 
+def apply_bee(entry: dict[str, object]) -> None:
+    """Bee Breath's corrected picture is the v2 file. The older padded cut is fallback."""
+    if entry.get("id") != "beebreath":
+        return
+    for lang, code in (("en", "EN"), ("es", "ES")):
+        block = entry.get(lang)
+        if not isinstance(block, dict):
+            continue
+        old_file = str(block.get("file") or "")
+        old_vtt = str(block.get("vtt") or "")
+        block["file"] = f"bee-breath-{code}-v2.mp4"
+        block["paths"] = ["z12026/padded"]
+        if old_file:
+            block["fileFallbacks"] = [f"z12026/padded/{old_file}", old_file]
+        if old_vtt:
+            block["vtt"] = f"bee-breath-{code}-v2.vtt"
+            block["vttFallbacks"] = [f"z12026/padded/{old_vtt}", old_vtt]
+
+
 def main() -> None:
     text = BOARD.read_text(encoding="utf-8")
     positions = [(m.start(), m.group(1)) for m in re.finditer(r'\{\s*id:"([^"]+)"', text)]
@@ -115,9 +135,10 @@ def main() -> None:
             entry["en"] = video
         if video_es:
             entry["es"] = video_es
+        apply_bee(entry)
         tools.append(entry)
     doc = {
-        "version": "2026-12-02.1",
+        "version": VERSION,
         "bases": [CDN],
         "characters": {
             "Hani": "Pixar-style 3D monkey, brown fur, cream belly, large round ears.",

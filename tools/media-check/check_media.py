@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Nightly media check for the Hani board.
 
-HEAD every video and caption in media/board-media.json. The first URL of
-each list is the one the board plays first. A non-200 there fails the run.
-On a rotating sample of those primaries, also require a real duration and
-about 5 seconds of stillness at both ends.
+GET every video and caption with Range: bytes=0-0. Supabase answers HEAD
+with cache-control: private and can 400 a live object. GET answers
+public, max-age=31536000, immutable. 200 and 206 both count as present.
+The first URL of each list is the one the board plays first. A non-200
+there fails the run. On a rotating sample of those primaries, also require
+a real duration and about 5 seconds of stillness at both ends.
 
 Writes a JSON report to the path in --report (default ./media-check-report.json).
 Exits 1 when anything that should play fails.
@@ -30,18 +32,25 @@ STILL_SECONDS = 4.6
 SAMPLE_SIZE = 6
 
 
-def head(url: str, timeout: float = 25.0) -> dict:
+def fetch_status(url: str, timeout: float = 25.0) -> dict:
+    """One-byte GET. 200 and 206 both mean the object is there."""
     if not url.startswith("http"):
         path = ROOT / url
         return {"url": url, "status": 200 if path.is_file() else 404, "local": True}
-    request = urllib.request.Request(url, method="HEAD")
+    request = urllib.request.Request(url, method="GET", headers={"Range": "bytes=0-0"})
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
+            response.read(1)
+            status = response.status
+            ok = status in (200, 206)
             return {
                 "url": url,
-                "status": response.status,
-                "length": response.headers.get("Content-Length"),
+                "status": 200 if ok else status,
+                "http_status": status,
+                "length": response.headers.get("Content-Length") or response.headers.get("Content-Range"),
                 "type": response.headers.get("Content-Type"),
+                "cache": response.headers.get("Cache-Control"),
+                "cf": response.headers.get("CF-Cache-Status"),
             }
     except urllib.error.HTTPError as exc:
         return {"url": url, "status": exc.code}
@@ -149,7 +158,7 @@ def main() -> int:
     failures: list[dict] = []
     checked = []
     for asset in assets:
-        primary = head(asset["urls"][0])
+        primary = fetch_status(asset["urls"][0])
         row = {
             "id": asset["id"],
             "name": asset["name"],
@@ -160,7 +169,7 @@ def main() -> int:
         }
         if primary.get("status") != 200:
             # Fallbacks are recorded so a red run still shows what would play.
-            row["fallbacks"] = [head(url) for url in asset["urls"][1:]]
+            row["fallbacks"] = [fetch_status(url) for url in asset["urls"][1:]]
             failures.append({
                 "id": asset["id"],
                 "file": asset["urls"][0],

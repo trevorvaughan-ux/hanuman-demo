@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-02.1",
+  "version": "2026-12-02.2",
   "bases": [
     "https://pebhikfbpgntedvbxqph.supabase.co/storage/v1/object/public/hani-board-test"
   ],
@@ -53,20 +53,34 @@
       "name": "Bee Breath",
       "character": "Gani",
       "en": {
-        "file": "bee-breath-EN.mp4",
+        "file": "bee-breath-EN-v2.mp4",
         "paths": [
-          "z12026/padded",
-          ""
+          "z12026/padded"
         ],
-        "vtt": "bee-breath-EN.vtt"
+        "vtt": "bee-breath-EN-v2.vtt",
+        "fileFallbacks": [
+          "z12026/padded/bee-breath-EN.mp4",
+          "bee-breath-EN.mp4"
+        ],
+        "vttFallbacks": [
+          "z12026/padded/bee-breath-EN.vtt",
+          "bee-breath-EN.vtt"
+        ]
       },
       "es": {
-        "file": "bee-breath-ES.mp4",
+        "file": "bee-breath-ES-v2.mp4",
         "paths": [
-          "z12026/padded",
-          ""
+          "z12026/padded"
         ],
-        "vtt": "bee-breath-ES.vtt"
+        "vtt": "bee-breath-ES-v2.vtt",
+        "fileFallbacks": [
+          "z12026/padded/bee-breath-ES.mp4",
+          "bee-breath-ES.mp4"
+        ],
+        "vttFallbacks": [
+          "z12026/padded/bee-breath-ES.vtt",
+          "bee-breath-ES.vtt"
+        ]
       }
     },
     {

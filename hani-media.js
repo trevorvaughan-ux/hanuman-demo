@@ -22,9 +22,13 @@
     if (!filename) return [];
     var urls = [];
     var paths = block.paths || [""];
+    var extras = kind === "vtt" ? (block.vttFallbacks || []) : (block.fileFallbacks || []);
     (bases || []).forEach(function (base) {
       paths.forEach(function (prefix) {
         urls.push(joinUrl(base, prefix, filename));
+      });
+      extras.forEach(function (relative) {
+        urls.push(joinUrl(base, "", relative));
       });
     });
     var local = kind === "vtt" ? block.vttLocal : block.local;
@@ -196,7 +200,10 @@
     manifest: function () { return manifest; },
     pairsFor: pairsFor,
     play: play,
-    joinUrl: joinUrl
+    joinUrl: joinUrl,
+    urlsFor: function (block, kind) {
+      return candidates(block, (manifest && manifest.bases) || [], kind);
+    }
   };
   load();
 })();
