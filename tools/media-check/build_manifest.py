@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 BOARD = ROOT / "whiteboard.html"
 OUT = ROOT / "media" / "board-media.json"
-VERSION = "2026-12-02.2"
+VERSION = "2026-12-02.3"
 CDN = "https://pebhikfbpgntedvbxqph.supabase.co/storage/v1/object/public/hani-board-test"
 
 # Gani is the bow-wearing elephant. These stems are her videos.
@@ -91,6 +91,20 @@ def apply_bee(entry: dict[str, object]) -> None:
             block["vttFallbacks"] = [f"z12026/padded/{old_vtt}", old_vtt]
 
 
+def apply_hidden(entry: dict[str, object]) -> None:
+    """Clips too weak to ship. Data and media stay; the board, download, and check skip them."""
+    reasons = {
+        "eaglearms": "Clip is too weak. Hidden until a reshoot.",
+        "seatedtwist": "Clip is too weak. Hidden until a reshoot.",
+        "seatedfigure4": "Clip is too weak. Hidden until a reshoot.",
+    }
+    reason = reasons.get(str(entry.get("id")))
+    if not reason:
+        return
+    entry["hidden"] = True
+    entry["hiddenReason"] = reason
+
+
 def main() -> None:
     text = BOARD.read_text(encoding="utf-8")
     positions = [(m.start(), m.group(1)) for m in re.finditer(r'\{\s*id:"([^"]+)"', text)]
@@ -136,6 +150,7 @@ def main() -> None:
         if video_es:
             entry["es"] = video_es
         apply_bee(entry)
+        apply_hidden(entry)
         tools.append(entry)
     doc = {
         "version": VERSION,

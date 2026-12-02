@@ -70,6 +70,7 @@
     if (!doc) return [];
     var jobs = [];
     (doc.tools || []).forEach(function (tool) {
+      if (tool.hidden) return;
       langs.forEach(function (lang) {
         var block = tool[lang];
         if (!block) return;
@@ -391,6 +392,18 @@
     return HaniMedia.load();
   }
 
+  function hideUnshipped() {
+    var doc = window.HaniMedia && HaniMedia.manifest && HaniMedia.manifest();
+    if (!doc) return;
+    (doc.tools || []).forEach(function (tool) {
+      if (!tool.hidden) return;
+      var card = document.querySelector('[data-tool="' + tool.id + '"]');
+      if (!card) return;
+      card.hidden = true;
+      card.setAttribute("aria-hidden", "true");
+    });
+  }
+
   function mount() {
     var bar = document.getElementById("offlineBar");
     if (!bar || bar.dataset.ready === "1") return;
@@ -410,6 +423,7 @@
       return remember(langs);
     };
     load().then(function () {
+      hideUnshipped();
       var version = HaniMedia.manifest() && HaniMedia.manifest().version;
       return metaGet("manifest-version").then(function (stored) {
         if (stored && version && stored !== version) {

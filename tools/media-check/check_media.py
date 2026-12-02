@@ -98,12 +98,15 @@ def _frames(url: str, start: float, span: float) -> list[tuple[float, float]]:
 
 
 def still_open(url: str) -> float:
-    held = 0.0
-    for _time, delta in _frames(url, 0.0, 7.0):
+    """Seconds until the first frame change. The timestamp is the change itself,
+    so a hold that ends on the 5.0s sample counts as 5.0, not 4.5."""
+    points = _frames(url, 0.0, 7.0)
+    for time, delta in points:
         if delta > 1.5:
-            return held
-        held += 0.5
-    return held
+            return time
+    if not points:
+        return 0.0
+    return points[-1][0] + 0.5
 
 
 def still_close(url: str, duration: float) -> float:
@@ -127,6 +130,8 @@ def collect_assets(doc: dict) -> list[dict]:
     assets = []
     bases = list(doc.get("bases") or [])
     for tool in doc.get("tools") or []:
+        if tool.get("hidden"):
+            continue
         for lang in ("en", "es"):
             block = tool.get(lang)
             if not block:
@@ -154,6 +159,11 @@ def main() -> int:
     parser.add_argument("--skip-shape", action="store_true")
     args = parser.parse_args()
     doc = json.loads(args.manifest.read_text(encoding="utf-8"))
+    hidden = [
+        {"id": tool.get("id"), "name": tool.get("name"), "reason": tool.get("hiddenReason")}
+        for tool in doc.get("tools") or []
+        if tool.get("hidden")
+    ]
     assets = collect_assets(doc)
     failures: list[dict] = []
     checked = []
@@ -209,6 +219,7 @@ def main() -> int:
         "version": doc.get("version"),
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "assets": len(checked),
+        "hidden": hidden,
         "failures": failures,
         "shape_sample": shape,
     }

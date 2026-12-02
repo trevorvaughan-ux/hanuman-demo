@@ -146,6 +146,14 @@
     return once();
   }
 
+  function toolRecord(id) {
+    var tools = (manifest && manifest.tools) || [];
+    for (var i = 0; i < tools.length; i++) {
+      if (tools[i].id === id) return tools[i];
+    }
+    return null;
+  }
+
   function play(opts) {
     var video = opts.video;
     var item = opts.item;
@@ -155,10 +163,12 @@
     video.setAttribute("webkit-playsinline", "");
     video.preload = "auto";
     if (item && item.img) video.poster = item.img;
-    if (opts.showStage) opts.showStage();
-    if (opts.langBar) opts.langBar(item);
-    if (opts.hideNote) opts.hideNote();
     return load().then(function () {
+      var record = toolRecord(item && item.id);
+      if (record && record.hidden) return null;
+      if (opts.showStage) opts.showStage();
+      if (opts.langBar) opts.langBar(item);
+      if (opts.hideNote) opts.hideNote();
       var pairs = pairsFor(item);
       if (!pairs.length && opts.fallbackSrc) pairs = [{ video: opts.fallbackSrc, vtt: "" }];
       var index = 0;

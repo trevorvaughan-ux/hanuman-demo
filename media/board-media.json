@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-02.2",
+  "version": "2026-12-02.3",
   "bases": [
     "https://pebhikfbpgntedvbxqph.supabase.co/storage/v1/object/public/hani-board-test"
   ],
@@ -497,7 +497,9 @@
           "z12026/masters"
         ],
         "vtt": "gentle-seated-twist-ES.vtt"
-      }
+      },
+      "hidden": true,
+      "hiddenReason": "Clip is too weak. Hidden until a reshoot."
     },
     {
       "id": "eaglearms",
@@ -516,7 +518,9 @@
           "z12026/masters"
         ],
         "vtt": "eagle-arms-ES.vtt"
-      }
+      },
+      "hidden": true,
+      "hiddenReason": "Clip is too weak. Hidden until a reshoot."
     },
     {
       "id": "neckrolls",
@@ -573,7 +577,9 @@
           "z12026/masters"
         ],
         "vtt": "seated-figure-4-ES.vtt"
-      }
+      },
+      "hidden": true,
+      "hiddenReason": "Clip is too weak. Hidden until a reshoot."
     },
     {
       "id": "seatedsidebend",
