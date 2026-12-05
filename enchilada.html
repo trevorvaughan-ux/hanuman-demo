@@ -28,11 +28,139 @@ details p, details pre{font-size:15px} pre{white-space:pre-wrap;font-family:inhe
 #player{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:50}
 #player.open{display:grid} #player video{width:min(1100px,94vw)} #pclose{position:absolute;top:16px;right:22px;font-size:34px;color:#fff;background:none;border:0;cursor:pointer}
 table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px solid var(--line);padding:8px 12px;text-align:left;font-size:15px}
+
+/* ===== UX upgrade (Dec 5): quick-start home, need-first nav, routines, hold screen, kiosk ===== */
+.card{position:relative}
+.dur{position:absolute;left:12px;bottom:12px;background:#17122ee6;color:#fff;font-weight:800;font-size:21px;line-height:1;padding:7px 12px;border-radius:10px;letter-spacing:.5px}
+.pin{position:absolute;top:10px;right:12px;z-index:3;width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:26px;line-height:1;color:#8a86a0;cursor:pointer;display:grid;place-items:center}
+.pin[aria-pressed="true"]{background:#f7b731;border-color:#d99a16;color:#17122e}
+.pin:focus-visible,.need:focus-visible,.chip:focus-visible,.ux-tool:focus-visible,.rtn:focus-visible,.tile:focus-visible{outline:4px solid var(--teal);outline-offset:2px}
+#ux-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.ux-tool{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:16px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer;color:var(--ink)}
+.ux-tool[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ux-mini{font:inherit;font-weight:700;font-size:15px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--ink)}
+.ux-row{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 12px;min-height:96px;align-items:stretch}
+.tile{position:relative;flex:0 0 auto;width:190px;border:2px solid var(--line);background:#fff;border-radius:16px;overflow:hidden;cursor:pointer;padding:0;text-align:left;font:inherit}
+.tile img{width:100%;height:96px;object-fit:cover;display:block}
+.tile .t-name{display:block;padding:8px 12px 2px;font-weight:700;font-size:16px;color:var(--ink);line-height:1.25}
+.tile .t-dur{display:block;padding:0 12px 10px;color:#5b5670;font-weight:700;font-size:14px}
+.tile .t-off{position:absolute;top:8px;left:8px;background:#1e6b34;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;display:none}
+.tile.offline-ready .t-off{display:block}
+.tile.hero{width:300px}
+.tile.hero img{height:150px}
+.tile.hero .t-name{font-size:21px}
+.ux-empty{color:#5b5670;font-size:16px;padding:12px 4px}
+#need-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 10px}
+.need{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 8px 13px;background:#fff;border:3px solid var(--line);border-radius:20px;font:inherit;font-weight:800;font-size:19px;color:var(--ink);cursor:pointer;min-height:104px;justify-content:center}
+.need .need-ic{font-size:40px;line-height:1.1}
+.need[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#time-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 6px}
+.time-lab{font-weight:800;color:var(--ink);font-size:18px}
+.chip{font:inherit;font-weight:700;font-size:17px;background:#fff;border:2.5px solid var(--line);border-radius:999px;padding:9px 20px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+#filter-status{font-size:17px}
+#routine-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:6px 0 8px}
+.rtn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:#fff;border:3px solid var(--teal);border-radius:20px;padding:16px 18px;font:inherit;cursor:pointer;color:var(--ink)}
+.rtn .r-name{font-size:23px;font-weight:800}
+.rtn .r-steps{color:#5b5670;font-size:15px;font-weight:600;line-height:1.35}
+.rtn .r-go{margin-top:6px;background:var(--teal);color:#fff;font-weight:800;border-radius:999px;padding:6px 16px;font-size:16px}
+#routine-editor{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin:8px 0}
+#routine-editor h3{margin:10px 0 6px;color:var(--ink)}
+#routine-editor .slot-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}
+#routine-editor label{font-weight:700;min-width:86px}
+#routine-editor select{font:inherit;font-size:16px;padding:8px;border-radius:10px;border:2px solid var(--line);max-width:100%}
+#player .p-tools{position:absolute;top:16px;left:22px;display:flex;gap:10px;z-index:5}
+#player .p-tools button{font:inherit;font-weight:700;font-size:15px;background:#ffffff2b;color:#fff;border:2px solid #ffffff70;border-radius:999px;padding:8px 16px;cursor:pointer}
+#player.hide-cursor{cursor:none}
+#pfallback{position:absolute;inset:0;display:none;place-items:center;background:#101418;z-index:4;padding:24px;overflow:auto}
+#pfallback.show{display:grid}
+.pf-card{background:var(--cream);border-radius:20px;max-width:860px;width:100%;padding:22px 26px;color:var(--text)}
+.pf-card img{width:100%;max-height:300px;object-fit:cover;border-radius:12px}
+.pf-card h3{margin:12px 0 4px;color:var(--ink);font-size:26px}
+.pf-narr{font-size:18px;line-height:1.55;max-height:32vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+#pf-retry{margin-top:12px;font:inherit;font-weight:800;font-size:17px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:12px 22px;cursor:pointer}
+#hold{position:fixed;inset:0;background:#141b2e;z-index:60;display:none;place-items:center;color:#fdf8f0}
+#hold.open{display:grid}
+.hold-inner{display:flex;flex-direction:column;align-items:center;gap:22px;padding:24px}
+#hold-ball{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#ffe9bd,#f7b731 62%,#d99a16);animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.32)}}
+.hold-timerwrap{position:relative;width:120px;height:120px}
+.hold-timerwrap svg{transform:rotate(-90deg)}
+.ht-bg{fill:none;stroke:#ffffff2e;stroke-width:8}
+#ht-fg{fill:none;stroke:#f7b731;stroke-width:8;stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:0}
+#ht-num{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;font-weight:800}
+#hold-word{font-size:30px;font-weight:700;margin:0}
+.hold-actions{display:flex;gap:16px}
+.hold-actions button{font:inherit;font-size:24px;font-weight:800;border-radius:999px;padding:16px 38px;cursor:pointer;border:3px solid #fdf8f0}
+#hold-again{background:transparent;color:#fdf8f0}
+#hold-done{background:#fdf8f0;color:#141b2e}
+#sharemodal{position:fixed;inset:0;background:#000a;z-index:70;display:none;place-items:center;padding:18px}
+#sharemodal.open{display:grid}
+.sm-card{background:var(--cream);border-radius:20px;max-width:520px;width:100%;padding:24px 28px;position:relative;color:var(--text)}
+.sm-card h2{margin:0 40px 6px 0;color:var(--ink)}
+#sm-close{position:absolute;top:10px;right:14px;font-size:30px;background:none;border:0;cursor:pointer;color:var(--ink)}
+#sm-qr{display:block;margin:14px auto;background:#fff;padding:10px;border-radius:12px;max-width:100%}
+#sm-link{width:100%;font:inherit;font-size:14px;padding:10px;border:2px solid var(--line);border-radius:10px}
+#sm-copy{margin-top:10px;font:inherit;font-weight:800;font-size:17px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:11px 24px;cursor:pointer}
+.sm-note{color:#5b5670;font-size:15px}
+#sub-banner{display:none;background:#e7f4ec;border:2px solid #1e6b34;border-radius:16px;padding:14px 18px;font-size:19px;font-weight:700;color:#14532a;margin:12px 0}
+body.sub-mode #sub-banner{display:block}
+body.sub-mode main>h2.sec,body.sub-mode main>.grid,body.sub-mode main>.twelve,body.sub-mode main>table,body.sub-mode main>p.sub,body.sub-mode #need-wrap{display:none}
+/* Bright-room mode: heavier weights, darker ink, stronger borders — no pastel-only signals */
+body.bright{--cream:#ffffff;--line:#17122e;--text:#17122e}
+body.bright .sub,body.bright .tile .t-dur,body.bright .rtn .r-steps{color:#17122e}
+body.bright .card,body.bright .tile,body.bright .need,body.bright .chip,body.bright .ux-tool{border-width:3px}
+body.bright .card h2,body.bright h1,body.bright h2.sec{font-weight:900}
+body.bright .tag{background:#fff;border-color:#17122e;color:#17122e}
+body.bright .badge{border:2px solid #17122e}
+
 </style></head><body>
 <header><span class="wm">HudsonSeed — The Science of Calm</span><span class="staging">STAGING · NOT LIVE · TREVOR’S SEAL REQUIRED</span></header>
 <main>
 <h1>The Whole Enchilada</h1>
 <p class="sub">The complete board in one place, behind the login: the frozen Twelve, all 61 Dec-4 board tools with their teacher resources and science wired in, the round-3 rebuild slots, and the fill list to an even 100. Nothing here is live. Counts: 12 live + 61 in hand = 73. Shelved tools are excluded and listed in the fill list. Eagle Arms and Gentle Seated Twist are out of the 100.</p>
+
+<section id="ux-home" aria-label="Quick start">
+  <div id="sub-banner">👋 <strong>Welcome, and thank you.</strong> Everything you need is on this page: tap a favorite below, or start a routine. That&rsquo;s all of it.</div>
+  <div id="ux-toolbar">
+    <button id="btn-fs" class="ux-tool" aria-pressed="false">⛶ <span>Full screen</span></button>
+    <button id="btn-bright" class="ux-tool" aria-pressed="false">☀️ <span>Bright room</span></button>
+    <button id="btn-share" class="ux-tool">🔗 <span>Share for a substitute</span></button>
+  </div>
+
+  <h2 class="sec">★ Your favorites</h2>
+  <div id="favs-row" class="ux-row"></div>
+
+  <h2 class="sec">▶ Play it again</h2>
+  <div id="recents-row" class="ux-row"></div>
+
+  <div id="need-wrap">
+    <h2 class="sec">How is the room right now?</h2>
+    <p class="sub">Tap what you see — the board finds the right tools. The topic lists further down are for prep time.</p>
+    <div id="need-bar" role="group" aria-label="What does the room need?">
+      <button class="need" data-need="loud" aria-pressed="false"><span class="need-ic" aria-hidden="true">🔊</span><span>Too loud</span></button>
+      <button class="need" data-need="wiggly" aria-pressed="false"><span class="need-ic" aria-hidden="true">🤸</span><span>Wiggly</span></button>
+      <button class="need" data-need="angry" aria-pressed="false"><span class="need-ic" aria-hidden="true">🌋</span><span>Angry</span></button>
+      <button class="need" data-need="sad" aria-pressed="false"><span class="need-ic" aria-hidden="true">🌧️</span><span>Sad or tired</span></button>
+      <button class="need" data-need="focus" aria-pressed="false"><span class="need-ic" aria-hidden="true">🎯</span><span>Need focus</span></button>
+      <button class="need" data-energy="down" aria-pressed="false"><span class="need-ic" aria-hidden="true">⬇️</span><span>Energy down</span></button>
+      <button class="need" data-energy="up" aria-pressed="false"><span class="need-ic" aria-hidden="true">⬆️</span><span>Energy up</span></button>
+    </div>
+    <div id="time-bar" role="group" aria-label="How much time do you have?">
+      <span class="time-lab">I have:</span>
+      <button class="chip" data-time="150" aria-pressed="false">2 minutes</button>
+      <button class="chip" data-time="300" aria-pressed="false">5 minutes</button>
+      <button class="chip" data-time="600min" aria-pressed="false">10+</button>
+      <button class="chip" data-time="all" aria-pressed="false">All</button>
+    </div>
+    <p id="filter-status" class="sub" hidden></p>
+  </div>
+
+  <h2 class="sec">Routines — one tap, no decisions</h2>
+  <p class="sub">Move → breathe → stillness, back to back, nothing to choose in between. <button id="routine-edit-toggle" class="ux-mini" aria-expanded="false">✎ Edit routines</button></p>
+  <div id="routine-bar"></div>
+  <div id="routine-editor" hidden></div>
+</section>
 
 <h2 class="sec">The Twelve — live and frozen</h2>
 <div class="twelve"><span class="badge b-live" style="position:static">LIVE · FROZEN</span>
@@ -40,12 +168,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
 <p><a href="https://hudsonseed.com/12/">Open the live Twelve →</a></p></div>
 
 <h2 class="sec">SEL lessons — 40 in the build (2 shelved, excluded)</h2>
-<div class="grid"><article class="card" data-cat="SEL" data-slug="meet-your-brain">
+<div class="grid"><article class="card" data-cat="SEL" data-slug="meet-your-brain" data-dur="145" data-needs="focus" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/meet-your-brain.mp4" data-slug="meet-your-brain" aria-label="Play Meet Your Brain">
     <img src="enchilada-media/sel/img/meet-your-brain.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:25</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="meet-your-brain" aria-pressed="false" aria-label="Pin Meet Your Brain to favorites">☆</button>
     <h2>Meet Your Brain</h2>
     <div class="tags"><span class="tag">SEL · Self-Awareness · 3 min</span><span class="tag">145s</span></div>
     <p>The Guard Dog and the Wise Owl: a simple map of why we flip our lids.</p>
@@ -87,12 +217,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="stop-and-go-brain-builder">
+<article class="card" data-cat="SEL" data-slug="stop-and-go-brain-builder" data-dur="138" data-needs="wiggly focus" data-energy="up">
   <button class="thumb" data-video="enchilada-media/sel/video/stop-and-go-brain-builder.mp4" data-slug="stop-and-go-brain-builder" aria-label="Play Stop and Go Brain Builder">
     <img src="enchilada-media/sel/img/stop-and-go-brain-builder.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:18</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="stop-and-go-brain-builder" aria-pressed="false" aria-label="Pin Stop and Go Brain Builder to favorites">☆</button>
     <h2>Stop and Go Brain Builder</h2>
     <div class="tags"><span class="tag">SEL · Self-Management · 3 min</span><span class="tag">138s</span></div>
     <p>A Simon-Says style game that trains your stop switch.</p>
@@ -133,12 +265,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="bullying-bystander-power-moves">
+<article class="card" data-cat="SEL" data-slug="bullying-bystander-power-moves" data-dur="161" data-needs="angry" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/bullying-bystander-power-moves.mp4" data-slug="bullying-bystander-power-moves" aria-label="Play Bullying Bystander Power Moves">
     <img src="enchilada-media/sel/img/bullying-bystander-power-moves.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · JOB 1 CHECKED</span>
+    <span class="dur" aria-hidden="true">2:41</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="bullying-bystander-power-moves" aria-pressed="false" aria-label="Pin Bullying Bystander Power Moves to favorites">☆</button>
     <h2>Bullying Bystander Power Moves</h2>
     <div class="tags"><span class="tag">SEL · Social Awareness · 3 min</span><span class="tag">161s</span></div>
     <p>Stop, Walk, Tell, and the Help Circle: real moves for when you see something unkind happen.</p>
@@ -193,12 +327,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
 </ol></details>
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="digital-drain-reflection">
+<article class="card" data-cat="SEL" data-slug="digital-drain-reflection" data-dur="149" data-needs="sad focus" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/digital-drain-reflection.mp4" data-slug="digital-drain-reflection" aria-label="Play Digital Drain Reflection">
     <img src="enchilada-media/sel/img/digital-drain-reflection.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:29</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="digital-drain-reflection" aria-pressed="false" aria-label="Pin Digital Drain Reflection to favorites">☆</button>
     <h2>Digital Drain Reflection</h2>
     <div class="tags"><span class="tag">SEL · Self-Management · 3 min</span><span class="tag">149s</span></div>
     <p>Reflect on how screens made you feel, then pick one offline recharge.</p>
@@ -242,12 +378,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="worry-vs-real">
+<article class="card" data-cat="SEL" data-slug="worry-vs-real" data-dur="149" data-needs="sad focus" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/worry-vs-real.mp4" data-slug="worry-vs-real" aria-label="Play Worry vs. Real">
     <img src="enchilada-media/sel/img/worry-vs-real.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:29</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="worry-vs-real" aria-pressed="false" aria-label="Pin Worry vs. Real to favorites">☆</button>
     <h2>Worry vs. Real</h2>
     <div class="tags"><span class="tag">SEL · Self-Management · 3 min</span><span class="tag">149s</span></div>
     <p>Sort a worry into what&#x27;s a fear and what&#x27;s an actual fact you can act on.</p>
@@ -291,12 +429,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="strengths-spotlight">
+<article class="card" data-cat="SEL" data-slug="strengths-spotlight" data-dur="139" data-needs="sad" data-energy="up">
   <button class="thumb" data-video="enchilada-media/sel/video/strengths-spotlight.mp4" data-slug="strengths-spotlight" aria-label="Play Strengths Spotlight">
     <img src="enchilada-media/sel/img/strengths-spotlight.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:19</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="strengths-spotlight" aria-pressed="false" aria-label="Pin Strengths Spotlight to favorites">☆</button>
     <h2>Strengths Spotlight</h2>
     <div class="tags"><span class="tag">SEL · Self-Awareness · 3 min</span><span class="tag">139s</span></div>
     <p>Shine a light on one thing you&#x27;re genuinely good at.</p>
@@ -338,12 +478,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="emotion-weather-report">
+<article class="card" data-cat="SEL" data-slug="emotion-weather-report" data-dur="142" data-needs="angry sad focus" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/emotion-weather-report.mp4" data-slug="emotion-weather-report" aria-label="Play Emotion Weather Report">
     <img src="enchilada-media/sel/img/emotion-weather-report.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:22</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="emotion-weather-report" aria-pressed="false" aria-label="Pin Emotion Weather Report to favorites">☆</button>
     <h2>Emotion Weather Report</h2>
     <div class="tags"><span class="tag">SEL · Self-Awareness · 3 min</span><span class="tag">142s</span></div>
     <p>Give your mixed-up feelings a real weather report, not just one word.</p>
@@ -387,12 +529,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="my-values-compass">
+<article class="card" data-cat="SEL" data-slug="my-values-compass" data-dur="144" data-needs="focus" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/my-values-compass.mp4" data-slug="my-values-compass" aria-label="Play My Values Compass">
     <img src="enchilada-media/sel/img/my-values-compass.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:24</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="my-values-compass" aria-pressed="false" aria-label="Pin My Values Compass to favorites">☆</button>
     <h2>My Values Compass</h2>
     <div class="tags"><span class="tag">SEL · Self-Awareness · 3 min</span><span class="tag">144s</span></div>
     <p>Point yourself toward what actually matters to you.</p>
@@ -436,12 +580,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="confidence-builder">
+<article class="card" data-cat="SEL" data-slug="confidence-builder" data-dur="133" data-needs="sad focus" data-energy="up">
   <button class="thumb" data-video="enchilada-media/sel/video/confidence-builder.mp4" data-slug="confidence-builder" aria-label="Play Confidence Builder">
     <img src="enchilada-media/sel/img/confidence-builder.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:13</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="confidence-builder" aria-pressed="false" aria-label="Pin Confidence Builder to favorites">☆</button>
     <h2>Confidence Builder</h2>
     <div class="tags"><span class="tag">SEL · Self-Awareness · 3 min</span><span class="tag">133s</span></div>
     <p>Build a short list of things you CAN do, right now.</p>
@@ -483,12 +629,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="growth-mindset-the-word-yet">
+<article class="card" data-cat="SEL" data-slug="growth-mindset-the-word-yet" data-dur="144" data-needs="focus" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/growth-mindset-the-word-yet.mp4" data-slug="growth-mindset-the-word-yet" aria-label="Play Growth Mindset: The Word YET">
     <img src="enchilada-media/sel/img/growth-mindset-the-word-yet.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:24</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="growth-mindset-the-word-yet" aria-pressed="false" aria-label="Pin Growth Mindset: The Word YET to favorites">☆</button>
     <h2>Growth Mindset: The Word YET</h2>
     <div class="tags"><span class="tag">SEL · Self-Management · 3 min</span><span class="tag">144s</span></div>
     <p>Turn \&quot;I can&#x27;t\&quot; into \&quot;I can&#x27;t yet\&quot;, the most powerful word in learning.</p>
@@ -530,12 +678,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="disappointment-reset">
+<article class="card" data-cat="SEL" data-slug="disappointment-reset" data-dur="142" data-needs="sad angry" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/disappointment-reset.mp4" data-slug="disappointment-reset" aria-label="Play Disappointment Reset">
     <img src="enchilada-media/sel/img/disappointment-reset.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:22</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="disappointment-reset" aria-pressed="false" aria-label="Pin Disappointment Reset to favorites">☆</button>
     <h2>Disappointment Reset</h2>
     <div class="tags"><span class="tag">SEL · Self-Management · 3 min</span><span class="tag">142s</span></div>
     <p>For when you lose a game, don&#x27;t get picked, or things don&#x27;t go your way.</p>
@@ -578,12 +728,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="test-day-calm-down">
+<article class="card" data-cat="SEL" data-slug="test-day-calm-down" data-dur="132" data-needs="focus angry" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/test-day-calm-down.mp4" data-slug="test-day-calm-down" aria-label="Play Test Day Calm-Down">
     <img src="enchilada-media/sel/img/test-day-calm-down.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:12</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="test-day-calm-down" aria-pressed="false" aria-label="Pin Test Day Calm-Down to favorites">☆</button>
     <h2>Test Day Calm-Down</h2>
     <div class="tags"><span class="tag">SEL · Self-Management · 3 min</span><span class="tag">132s</span></div>
     <p>A quick reset for test-day nerves, before the pencils come out.</p>
@@ -620,12 +772,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="facial-feelings-detective">
+<article class="card" data-cat="SEL" data-slug="facial-feelings-detective" data-dur="138" data-needs="focus sad" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/facial-feelings-detective.mp4" data-slug="facial-feelings-detective" aria-label="Play Facial Feelings Detective">
     <img src="enchilada-media/sel/img/facial-feelings-detective.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:18</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="facial-feelings-detective" aria-pressed="false" aria-label="Pin Facial Feelings Detective to favorites">☆</button>
     <h2>Facial Feelings Detective</h2>
     <div class="tags"><span class="tag">SEL · Social Awareness · 3 min</span><span class="tag">138s</span></div>
     <p>Practice reading feelings on other people&#x27;s faces and bodies.</p>
@@ -667,12 +821,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="community-helper-gratitude">
+<article class="card" data-cat="SEL" data-slug="community-helper-gratitude" data-dur="125" data-needs="sad" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/community-helper-gratitude.mp4" data-slug="community-helper-gratitude" aria-label="Play Community Helper Gratitude">
     <img src="enchilada-media/sel/img/community-helper-gratitude.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:05</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="community-helper-gratitude" aria-pressed="false" aria-label="Pin Community Helper Gratitude to favorites">☆</button>
     <h2>Community Helper Gratitude</h2>
     <div class="tags"><span class="tag">SEL · Social Awareness · 3 min</span><span class="tag">125s</span></div>
     <p>Notice and appreciate the people who help make your day work.</p>
@@ -710,12 +866,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="team-player-toolkit">
+<article class="card" data-cat="SEL" data-slug="team-player-toolkit" data-dur="136" data-needs="angry focus" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/team-player-toolkit.mp4" data-slug="team-player-toolkit" aria-label="Play Team Player Toolkit">
     <img src="enchilada-media/sel/img/team-player-toolkit.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:16</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="team-player-toolkit" aria-pressed="false" aria-label="Pin Team Player Toolkit to favorites">☆</button>
     <h2>Team Player Toolkit</h2>
     <div class="tags"><span class="tag">SEL · Relationship Skills · 3 min</span><span class="tag">136s</span></div>
     <p>Tools for when group work gets frustrating: someone&#x27;s not helping, or ideas clash.</p>
@@ -760,12 +918,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="saying-sorry-and-meaning-it">
+<article class="card" data-cat="SEL" data-slug="saying-sorry-and-meaning-it" data-dur="146" data-needs="angry" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/saying-sorry-and-meaning-it.mp4" data-slug="saying-sorry-and-meaning-it" aria-label="Play Saying Sorry and Meaning It">
     <img src="enchilada-media/sel/img/saying-sorry-and-meaning-it.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:26</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="saying-sorry-and-meaning-it" aria-pressed="false" aria-label="Pin Saying Sorry and Meaning It to favorites">☆</button>
     <h2>Saying Sorry and Meaning It</h2>
     <div class="tags"><span class="tag">SEL · Relationship Skills · 3 min</span><span class="tag">146s</span></div>
     <p>The difference between a fast sorry and a real one.</p>
@@ -809,12 +969,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="include-someone-new">
+<article class="card" data-cat="SEL" data-slug="include-someone-new" data-dur="149" data-needs="sad" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/include-someone-new.mp4" data-slug="include-someone-new" aria-label="Play Include Someone New">
     <img src="enchilada-media/sel/img/include-someone-new.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:29</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="include-someone-new" aria-pressed="false" aria-label="Pin Include Someone New to favorites">☆</button>
     <h2>Include Someone New</h2>
     <div class="tags"><span class="tag">SEL · Relationship Skills · 3 min</span><span class="tag">149s</span></div>
     <p>Notice someone sitting alone or left out, and take one small step to include them.</p>
@@ -857,12 +1019,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="rules-have-reasons">
+<article class="card" data-cat="SEL" data-slug="rules-have-reasons" data-dur="148" data-needs="focus" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/rules-have-reasons.mp4" data-slug="rules-have-reasons" aria-label="Play Rules Have Reasons">
     <img src="enchilada-media/sel/img/rules-have-reasons.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:28</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="rules-have-reasons" aria-pressed="false" aria-label="Pin Rules Have Reasons to favorites">☆</button>
     <h2>Rules Have Reasons</h2>
     <div class="tags"><span class="tag">SEL · Responsible Decision-Making · 3 min</span><span class="tag">148s</span></div>
     <p>Understand WHY a rule exists, not just that it exists.</p>
@@ -906,12 +1070,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="the-fairness-check">
+<article class="card" data-cat="SEL" data-slug="the-fairness-check" data-dur="149" data-needs="angry" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/the-fairness-check.mp4" data-slug="the-fairness-check" aria-label="Play The Fairness Check">
     <img src="enchilada-media/sel/img/the-fairness-check.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:29</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="the-fairness-check" aria-pressed="false" aria-label="Pin The Fairness Check to favorites">☆</button>
     <h2>The Fairness Check</h2>
     <div class="tags"><span class="tag">SEL · Responsible Decision-Making · 3 min</span><span class="tag">149s</span></div>
     <p>A quick gut-check before a choice: is this fair to everyone involved?</p>
@@ -958,12 +1124,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="goal-setting-ladder">
+<article class="card" data-cat="SEL" data-slug="goal-setting-ladder" data-dur="154" data-needs="focus" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/goal-setting-ladder.mp4" data-slug="goal-setting-ladder" aria-label="Play Goal Setting Ladder">
     <img src="enchilada-media/sel/img/goal-setting-ladder.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:34</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="goal-setting-ladder" aria-pressed="false" aria-label="Pin Goal Setting Ladder to favorites">☆</button>
     <h2>Goal Setting Ladder</h2>
     <div class="tags"><span class="tag">SEL · Responsible Decision-Making · 3 min</span><span class="tag">154s</span></div>
     <p>Break one big goal into small, climbable steps.</p>
@@ -1009,12 +1177,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="the-plan-b-switch">
+<article class="card" data-cat="SEL" data-slug="the-plan-b-switch" data-dur="163" data-needs="sad angry" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/the-plan-b-switch.mp4" data-slug="the-plan-b-switch" aria-label="Play The Plan B Switch">
     <img src="enchilada-media/sel/img/the-plan-b-switch.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:43</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="the-plan-b-switch" aria-pressed="false" aria-label="Pin The Plan B Switch to favorites">☆</button>
     <h2>The Plan B Switch</h2>
     <div class="tags"><span class="tag">SEL · Self-Management · 3 min</span><span class="tag">163s</span></div>
     <p>For when plans change and it feels like the whole day fell apart. Practice pivoting to Plan B without a meltdown.</p>
@@ -1063,12 +1233,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="the-task-starter">
+<article class="card" data-cat="SEL" data-slug="the-task-starter" data-dur="182" data-needs="focus" data-energy="up">
   <button class="thumb" data-video="enchilada-media/sel/video/the-task-starter.mp4" data-slug="the-task-starter" aria-label="Play The Task Starter">
     <img src="enchilada-media/sel/img/the-task-starter.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:02</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="the-task-starter" aria-pressed="false" aria-label="Pin The Task Starter to favorites">☆</button>
     <h2>The Task Starter</h2>
     <div class="tags"><span class="tag">SEL · Self-Management · 3 min</span><span class="tag">182s</span></div>
     <p>Breaks an overwhelming task into one tiny, friction-free first step.</p>
@@ -1120,12 +1292,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="the-morning-bridge">
+<article class="card" data-cat="SEL" data-slug="the-morning-bridge" data-dur="179" data-needs="sad focus" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/the-morning-bridge.mp4" data-slug="the-morning-bridge" aria-label="Play The Morning Bridge">
     <img src="enchilada-media/sel/img/the-morning-bridge.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:59</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="the-morning-bridge" aria-pressed="false" aria-label="Pin The Morning Bridge to favorites">☆</button>
     <h2>The Morning Bridge</h2>
     <div class="tags"><span class="tag">SEL · Self-Awareness · 3 min</span><span class="tag">179s</span></div>
     <p>For the hard goodbye at drop-off. Builds a mental bridge between home and school so kids feel held in both places. Best as a 1-on-1 or small-group check-in for a specific struggling child, not a whole-class whiteboard activity, since projecting separation anxiety content to a full room can stir up feelings in kids who were otherwise fine.</p>
@@ -1175,12 +1349,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="the-sensory-overload-reset">
+<article class="card" data-cat="SEL" data-slug="the-sensory-overload-reset" data-dur="180" data-needs="loud angry" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/the-sensory-overload-reset.mp4" data-slug="the-sensory-overload-reset" aria-label="Play The Sensory Overload Reset">
     <img src="enchilada-media/sel/img/the-sensory-overload-reset.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:00</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="the-sensory-overload-reset" aria-pressed="false" aria-label="Pin The Sensory Overload Reset to favorites">☆</button>
     <h2>The Sensory Overload Reset</h2>
     <div class="tags"><span class="tag">SEL · Self-Management · 3 min</span><span class="tag">180s</span></div>
     <p>A low-stimulation, purely physical reset for when the room feels too loud, too bright, or too much.</p>
@@ -1229,12 +1405,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="the-strategy-matchmaker">
+<article class="card" data-cat="SEL" data-slug="the-strategy-matchmaker" data-dur="184" data-needs="focus wiggly angry" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/the-strategy-matchmaker.mp4" data-slug="the-strategy-matchmaker" aria-label="Play The Strategy Matchmaker">
     <img src="enchilada-media/sel/img/the-strategy-matchmaker.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:04</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="the-strategy-matchmaker" aria-pressed="false" aria-label="Pin The Strategy Matchmaker to favorites">☆</button>
     <h2>The Strategy Matchmaker</h2>
     <div class="tags"><span class="tag">SEL · Self-Management · 3 min</span><span class="tag">184s</span></div>
     <p>Checks your energy and feeling, then matches you to the right kind of coping strategy for that exact state.</p>
@@ -1285,12 +1463,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="the-i-statement-builder">
+<article class="card" data-cat="SEL" data-slug="the-i-statement-builder" data-dur="180" data-needs="angry" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/the-i-statement-builder.mp4" data-slug="the-i-statement-builder" aria-label="Play The I-Statement Builder">
     <img src="enchilada-media/sel/img/the-i-statement-builder.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:00</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="the-i-statement-builder" aria-pressed="false" aria-label="Pin The I-Statement Builder to favorites">☆</button>
     <h2>The I-Statement Builder</h2>
     <div class="tags"><span class="tag">SEL · Relationship Skills · 3 min</span><span class="tag">180s</span></div>
     <p>Build a real conflict sentence using the I-feel, when, because, I-need formula.</p>
@@ -1343,12 +1523,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="the-big-change-map">
+<article class="card" data-cat="SEL" data-slug="the-big-change-map" data-dur="181" data-needs="sad" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/the-big-change-map.mp4" data-slug="the-big-change-map" aria-label="Play The Big Change Map">
     <img src="enchilada-media/sel/img/the-big-change-map.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:01</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="the-big-change-map" aria-pressed="false" aria-label="Pin The Big Change Map to favorites">☆</button>
     <h2>The Big Change Map</h2>
     <div class="tags"><span class="tag">SEL · Self-Awareness · 3 min</span><span class="tag">181s</span></div>
     <p>For moving, new schools, or any big life change at home. Maps what&#x27;s changing against what&#x27;s staying the same.</p>
@@ -1401,12 +1583,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="the-invisible-string">
+<article class="card" data-cat="SEL" data-slug="the-invisible-string" data-dur="171" data-needs="sad" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/the-invisible-string.mp4" data-slug="the-invisible-string" aria-label="Play The Invisible String">
     <img src="enchilada-media/sel/img/the-invisible-string.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:51</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="the-invisible-string" aria-pressed="false" aria-label="Pin The Invisible String to favorites">☆</button>
     <h2>The Invisible String</h2>
     <div class="tags"><span class="tag">SEL · Self-Awareness · 3 min</span><span class="tag">171s</span></div>
     <p>A gentle visualization for missing someone, grief, or separation. Not physical closeness, but connection that doesn&#x27;t break.</p>
@@ -1453,12 +1637,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="the-group-chat-pause">
+<article class="card" data-cat="SEL" data-slug="the-group-chat-pause" data-dur="178" data-needs="focus angry" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/the-group-chat-pause.mp4" data-slug="the-group-chat-pause" aria-label="Play The Group Chat Pause">
     <img src="enchilada-media/sel/img/the-group-chat-pause.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:58</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="the-group-chat-pause" aria-pressed="false" aria-label="Pin The Group Chat Pause to favorites">☆</button>
     <h2>The Group Chat Pause</h2>
     <div class="tags"><span class="tag">SEL · Social Awareness · 3 min</span><span class="tag">178s</span></div>
     <p>For online exclusion, mean comments, or group chat drama. A pause-before-you-post practice.</p>
@@ -1506,12 +1692,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="our-classroom-charter">
+<article class="card" data-cat="SEL" data-slug="our-classroom-charter" data-dur="181" data-needs="loud focus" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/our-classroom-charter.mp4" data-slug="our-classroom-charter" aria-label="Play Our Classroom Charter">
     <img src="enchilada-media/sel/img/our-classroom-charter.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:01</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="our-classroom-charter" aria-pressed="false" aria-label="Pin Our Classroom Charter to favorites">☆</button>
     <h2>Our Classroom Charter</h2>
     <div class="tags"><span class="tag">SEL · Responsible Decision-Making · 3 min</span><span class="tag">181s</span></div>
     <p>Pick the feelings you want your classroom to have, and one small thing you can do to help build them.</p>
@@ -1565,12 +1753,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="size-of-the-problem">
+<article class="card" data-cat="SEL" data-slug="size-of-the-problem" data-dur="180" data-needs="angry" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/size-of-the-problem.mp4" data-slug="size-of-the-problem" aria-label="Play Size of the Problem vs. Size of the Reaction">
     <img src="enchilada-media/sel/img/size-of-the-problem.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:00</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="size-of-the-problem" aria-pressed="false" aria-label="Pin Size of the Problem vs. Size of the Reaction to favorites">☆</button>
     <h2>Size of the Problem vs. Size of the Reaction</h2>
     <div class="tags"><span class="tag">SEL · Self-Management · 3 min</span><span class="tag">180s</span></div>
     <p>Match how big your reaction is to how big the problem actually is. A dropped pencil isn&#x27;t the same size as a big, scary problem.</p>
@@ -1621,12 +1811,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="my-trigger-tracker">
+<article class="card" data-cat="SEL" data-slug="my-trigger-tracker" data-dur="194" data-needs="angry focus" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/my-trigger-tracker.mp4" data-slug="my-trigger-tracker" aria-label="Play My Trigger Tracker">
     <img src="enchilada-media/sel/img/my-trigger-tracker.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:14</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="my-trigger-tracker" aria-pressed="false" aria-label="Pin My Trigger Tracker to favorites">☆</button>
     <h2>My Trigger Tracker</h2>
     <div class="tags"><span class="tag">SEL · Self-Awareness · 3 min</span><span class="tag">194s</span></div>
     <p>Spot the specific things that pop your balloon, before they happen, so you can see them coming.</p>
@@ -1685,12 +1877,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="the-need-namer">
+<article class="card" data-cat="SEL" data-slug="the-need-namer" data-dur="197" data-needs="angry sad" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/the-need-namer.mp4" data-slug="the-need-namer" aria-label="Play The Need Namer">
     <img src="enchilada-media/sel/img/the-need-namer.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:17</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="the-need-namer" aria-pressed="false" aria-label="Pin The Need Namer to favorites">☆</button>
     <h2>The Need Namer</h2>
     <div class="tags"><span class="tag">SEL · Self-Awareness · 3 min</span><span class="tag">197s</span></div>
     <p>A calm script for noticing what you need and asking for it, out loud.</p>
@@ -1745,12 +1939,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="the-independence-spark">
+<article class="card" data-cat="SEL" data-slug="the-independence-spark" data-dur="192" data-needs="focus" data-energy="up">
   <button class="thumb" data-video="enchilada-media/sel/video/the-independence-spark.mp4" data-slug="the-independence-spark" aria-label="Play The Independence Spark">
     <img src="enchilada-media/sel/img/the-independence-spark.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:12</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="the-independence-spark" aria-pressed="false" aria-label="Pin The Independence Spark to favorites">☆</button>
     <h2>The Independence Spark</h2>
     <div class="tags"><span class="tag">SEL · Self-Management · 3 min</span><span class="tag">192s</span></div>
     <p>A morning \&quot;I can do it myself\&quot; menu of tiny self-start actions: coat, materials, seat.</p>
@@ -1808,12 +2004,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="the-personal-bubble">
+<article class="card" data-cat="SEL" data-slug="the-personal-bubble" data-dur="189" data-needs="angry wiggly" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/the-personal-bubble.mp4" data-slug="the-personal-bubble" aria-label="Play The Personal Bubble">
     <img src="enchilada-media/sel/img/the-personal-bubble.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:09</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="the-personal-bubble" aria-pressed="false" aria-label="Pin The Personal Bubble to favorites">☆</button>
     <h2>The Personal Bubble</h2>
     <div class="tags"><span class="tag">SEL · Social Awareness · 3 min</span><span class="tag">189s</span></div>
     <p>Everyone has an invisible space bubble. Practice noticing yours, and asking before entering someone else&#x27;s.</p>
@@ -1869,12 +2067,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="the-beautiful-oops">
+<article class="card" data-cat="SEL" data-slug="the-beautiful-oops" data-dur="195" data-needs="sad" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/the-beautiful-oops.mp4" data-slug="the-beautiful-oops" aria-label="Play The Beautiful Oops">
     <img src="enchilada-media/sel/img/the-beautiful-oops.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:15</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="the-beautiful-oops" aria-pressed="false" aria-label="Pin The Beautiful Oops to favorites">☆</button>
     <h2>The Beautiful Oops</h2>
     <div class="tags"><span class="tag">SEL · Self-Management · 3 min</span><span class="tag">195s</span></div>
     <p>Mistakes are proof your brain is building something new, not something to hide.</p>
@@ -1929,12 +2129,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="the-friendly-no">
+<article class="card" data-cat="SEL" data-slug="the-friendly-no" data-dur="175" data-needs="angry" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/the-friendly-no.mp4" data-slug="the-friendly-no" aria-label="Play The Friendly No">
     <img src="enchilada-media/sel/img/the-friendly-no.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">2:55</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="the-friendly-no" aria-pressed="false" aria-label="Pin The Friendly No to favorites">☆</button>
     <h2>The Friendly No</h2>
     <div class="tags"><span class="tag">SEL · Relationship Skills · 3 min</span><span class="tag">175s</span></div>
     <p>Scripts for saying no to a friend&#x27;s idea, without losing the friendship.</p>
@@ -1985,12 +2187,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="focus-fuel-gauge">
+<article class="card" data-cat="SEL" data-slug="focus-fuel-gauge" data-dur="194" data-needs="focus sad" data-energy="up">
   <button class="thumb" data-video="enchilada-media/sel/video/focus-fuel-gauge.mp4" data-slug="focus-fuel-gauge" aria-label="Play Focus Fuel Gauge">
     <img src="enchilada-media/sel/img/focus-fuel-gauge.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:14</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="focus-fuel-gauge" aria-pressed="false" aria-label="Pin Focus Fuel Gauge to favorites">☆</button>
     <h2>Focus Fuel Gauge</h2>
     <div class="tags"><span class="tag">SEL · Self-Management · 3 min</span><span class="tag">194s</span></div>
     <p>Rate your attention tank from empty to full, then pick one tiny refill before you start.</p>
@@ -2047,12 +2251,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="the-room-reader">
+<article class="card" data-cat="SEL" data-slug="the-room-reader" data-dur="197" data-needs="loud focus" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/the-room-reader.mp4" data-slug="the-room-reader" aria-label="Play The Room Reader">
     <img src="enchilada-media/sel/img/the-room-reader.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:17</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="the-room-reader" aria-pressed="false" aria-label="Pin The Room Reader to favorites">☆</button>
     <h2>The Room Reader</h2>
     <div class="tags"><span class="tag">SEL · Social Awareness · 3 min</span><span class="tag">197s</span></div>
     <p>Different rooms expect different behavior. Practice reading the room before you act.</p>
@@ -2105,12 +2311,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
     
   </div>
 </article>
-<article class="card" data-cat="SEL" data-slug="peer-pressure-pause-button">
+<article class="card" data-cat="SEL" data-slug="peer-pressure-pause-button" data-dur="189" data-needs="angry focus" data-energy="down">
   <button class="thumb" data-video="enchilada-media/sel/video/peer-pressure-pause-button.mp4" data-slug="peer-pressure-pause-button" aria-label="Play Peer Pressure Pause Button">
     <img src="enchilada-media/sel/img/peer-pressure-pause-button.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:09</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="peer-pressure-pause-button" aria-pressed="false" aria-label="Pin Peer Pressure Pause Button to favorites">☆</button>
     <h2>Peer Pressure Pause Button</h2>
     <div class="tags"><span class="tag">SEL · Responsible Decision-Making · 3 min</span><span class="tag">189s</span></div>
     <p>Freeze-frame a moment of peer pressure: what do YOU actually want, versus what they want you to do?</p>
@@ -2169,12 +2377,14 @@ table{border-collapse:collapse;width:100%;background:#fff} td,th{border:1px soli
 </article></div>
 
 <h2 class="sec">Meditations — 9</h2>
-<div class="grid"><article class="card" data-cat="Meditation" data-slug="the-forest-walk">
+<div class="grid"><article class="card" data-cat="Meditation" data-slug="the-forest-walk" data-dur="205" data-needs="sad focus" data-energy="down">
   <button class="thumb" data-video="enchilada-media/med/video/the-forest-walk.mp4" data-slug="the-forest-walk" aria-label="Play The Forest Walk">
     <img src="enchilada-media/med/img/the-forest-walk.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · JOB 1 CHECKED</span>
+    <span class="dur" aria-hidden="true">3:25</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="the-forest-walk" aria-pressed="false" aria-label="Pin The Forest Walk to favorites">☆</button>
     <h2>The Forest Walk</h2>
     <div class="tags"><span class="tag">Guided Meditation · 3 min</span><span class="tag">205s</span></div>
     <p>A longer, deeper rest. Settle in, scan your body, and walk a quiet forest path in your mind.</p>
@@ -2299,12 +2509,14 @@ El Paseo por el Bosque es una práctica breve de imaginación guiada: los niños
 </ol></details>
   </div>
 </article>
-<article class="card" data-cat="Meditation" data-slug="body-scan">
+<article class="card" data-cat="Meditation" data-slug="body-scan" data-dur="198" data-needs="sad wiggly" data-energy="down">
   <button class="thumb" data-video="enchilada-media/med/video/body-scan.mp4" data-slug="body-scan" aria-label="Play Body Scan">
     <img src="enchilada-media/med/img/body-scan.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:18</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="body-scan" aria-pressed="false" aria-label="Pin Body Scan to favorites">☆</button>
     <h2>Body Scan</h2>
     <div class="tags"><span class="tag">Guided Meditation · 3 min</span><span class="tag">198s</span></div>
     <p>A slow, calm journey through your whole body, noticing and releasing tension one part at a time.</p>
@@ -2423,12 +2635,14 @@ Escaneo Corporal es una práctica breve de atención guiada: los niños se calma
     
   </div>
 </article>
-<article class="card" data-cat="Meditation" data-slug="kind-wishes">
+<article class="card" data-cat="Meditation" data-slug="kind-wishes" data-dur="194" data-needs="sad angry" data-energy="down">
   <button class="thumb" data-video="enchilada-media/med/video/kind-wishes.mp4" data-slug="kind-wishes" aria-label="Play Kind Wishes">
     <img src="enchilada-media/med/img/kind-wishes.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:14</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="kind-wishes" aria-pressed="false" aria-label="Pin Kind Wishes to favorites">☆</button>
     <h2>Kind Wishes</h2>
     <div class="tags"><span class="tag">Guided Meditation · 3 min</span><span class="tag">194s</span></div>
     <p>Send kind wishes to yourself, someone you love, and everyone around you. A loving-kindness practice for kids.</p>
@@ -2546,12 +2760,14 @@ Deseos Amables es una práctica breve y guiada de amabilidad: los niños se calm
     
   </div>
 </article>
-<article class="card" data-cat="Meditation" data-slug="rainbow-visualization">
+<article class="card" data-cat="Meditation" data-slug="rainbow-visualization" data-dur="200" data-needs="sad focus" data-energy="down">
   <button class="thumb" data-video="enchilada-media/med/video/rainbow-visualization.mp4" data-slug="rainbow-visualization" aria-label="Play Rainbow Visualization">
     <img src="enchilada-media/med/img/rainbow-visualization.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:20</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="rainbow-visualization" aria-pressed="false" aria-label="Pin Rainbow Visualization to favorites">☆</button>
     <h2>Rainbow Visualization</h2>
     <div class="tags"><span class="tag">Guided Meditation · 3 min</span><span class="tag">200s</span></div>
     <p>Breathe in each color of the rainbow, one at a time, for a calm and colorful journey.</p>
@@ -2668,12 +2884,14 @@ La Visualización del Arcoíris es una práctica breve de imaginación guiada: l
     
   </div>
 </article>
-<article class="card" data-cat="Meditation" data-slug="cloud-watching">
+<article class="card" data-cat="Meditation" data-slug="cloud-watching" data-dur="196" data-needs="sad" data-energy="down">
   <button class="thumb" data-video="enchilada-media/med/video/cloud-watching.mp4" data-slug="cloud-watching" aria-label="Play Cloud Watching">
     <img src="enchilada-media/med/img/cloud-watching.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:16</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="cloud-watching" aria-pressed="false" aria-label="Pin Cloud Watching to favorites">☆</button>
     <h2>Cloud Watching</h2>
     <div class="tags"><span class="tag">Guided Meditation · 3 min</span><span class="tag">196s</span></div>
     <p>Imagine lying back and watching clouds drift by. Thoughts float away, just like clouds.</p>
@@ -2791,12 +3009,14 @@ Mirando las Nubes es una práctica breve de imaginación guiada: los niños se c
     
   </div>
 </article>
-<article class="card" data-cat="Meditation" data-slug="garden-growing">
+<article class="card" data-cat="Meditation" data-slug="garden-growing" data-dur="206" data-needs="sad focus" data-energy="down">
   <button class="thumb" data-video="enchilada-media/med/video/garden-growing.mp4" data-slug="garden-growing" aria-label="Play Garden Growing">
     <img src="enchilada-media/med/img/garden-growing.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:26</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="garden-growing" aria-pressed="false" aria-label="Pin Garden Growing to favorites">☆</button>
     <h2>Garden Growing</h2>
     <div class="tags"><span class="tag">Guided Meditation · 3 min</span><span class="tag">206s</span></div>
     <p>Imagine planting a tiny seed and watching it grow into a strong, beautiful plant, just like you.</p>
@@ -2915,12 +3135,14 @@ El Jardín que Crece es una práctica breve de imaginación guiada: los niños s
     
   </div>
 </article>
-<article class="card" data-cat="Meditation" data-slug="peaceful-place">
+<article class="card" data-cat="Meditation" data-slug="peaceful-place" data-dur="213" data-needs="sad angry" data-energy="down">
   <button class="thumb" data-video="enchilada-media/med/video/peaceful-place.mp4" data-slug="peaceful-place" aria-label="Play Peaceful Place">
     <img src="enchilada-media/med/img/peaceful-place.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:33</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="peaceful-place" aria-pressed="false" aria-label="Pin Peaceful Place to favorites">☆</button>
     <h2>Peaceful Place</h2>
     <div class="tags"><span class="tag">Guided Meditation · 3 min</span><span class="tag">213s</span></div>
     <p>Build your own imaginary peaceful place, a spot that&#x27;s just yours, calm and safe.</p>
@@ -3037,12 +3259,14 @@ Un Lugar Tranquilo es una práctica breve de imaginación guiada: los niños se 
     
   </div>
 </article>
-<article class="card" data-cat="Meditation" data-slug="superhero-strength">
+<article class="card" data-cat="Meditation" data-slug="superhero-strength" data-dur="213" data-needs="sad focus" data-energy="down">
   <button class="thumb" data-video="enchilada-media/med/video/superhero-strength.mp4" data-slug="superhero-strength" aria-label="Play Superhero Strength">
     <img src="enchilada-media/med/img/superhero-strength.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:33</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="superhero-strength" aria-pressed="false" aria-label="Pin Superhero Strength to favorites">☆</button>
     <h2>Superhero Strength</h2>
     <div class="tags"><span class="tag">Guided Meditation · 3 min</span><span class="tag">213s</span></div>
     <p>Discover the inner strength you already have, superhero-sized, whenever you need it.</p>
@@ -3162,12 +3386,14 @@ Fuerza de Superhéroe es una práctica breve de imaginación guiada: los niños 
     
   </div>
 </article>
-<article class="card" data-cat="Meditation" data-slug="animal-safari">
+<article class="card" data-cat="Meditation" data-slug="animal-safari" data-dur="195" data-needs="sad focus" data-energy="down">
   <button class="thumb" data-video="enchilada-media/med/video/animal-safari.mp4" data-slug="animal-safari" aria-label="Play Animal Safari">
     <img src="enchilada-media/med/img/animal-safari.jpg" alt=""><span class="play"></span>
     <span class="badge b-hold">HOLD · CLIP SWAP READY</span>
+    <span class="dur" aria-hidden="true">3:15</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="animal-safari" aria-pressed="false" aria-label="Pin Animal Safari to favorites">☆</button>
     <h2>Animal Safari</h2>
     <div class="tags"><span class="tag">Guided Meditation · 3 min</span><span class="tag">195s</span></div>
     <p>A calm imaginary journey meeting gentle, peaceful animals along a quiet trail.</p>
@@ -3289,12 +3515,14 @@ Safari de Animales es una práctica breve de imaginación guiada: los niños se 
 
 <h2 class="sec">Breathing — 10 (round-3 rebuild slots)</h2>
 <p class="sub">Tiles below play the current board picture. Every breathing tool is being rebuilt in round 3 to the moves table; per-tool state is on each card.</p>
-<div class="grid"><article class="card" data-cat="Breathing" data-slug="long-breath-out">
+<div class="grid"><article class="card" data-cat="Breathing" data-slug="long-breath-out" data-dur="209" data-needs="loud angry sad" data-energy="down">
   <button class="thumb" data-video="enchilada-media/med/video/long-breath-out.mp4" data-slug="long-breath-out" aria-label="Play Long Breath Out">
     <img src="enchilada-media/med/img/long-breath-out.jpg" alt=""><span class="play"></span>
     <span class="badge b-r3">ROUND 3 · REBUILD IN PROGRESS</span>
+    <span class="dur" aria-hidden="true">3:29</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="long-breath-out" aria-pressed="false" aria-label="Pin Long Breath Out to favorites">☆</button>
     <h2>Long Breath Out</h2>
     <div class="tags"><span class="tag">Calm down · 2 min</span><span class="tag">209s</span></div>
     <p>The breath out is twice as long as the breath in. Deepest calm.</p>
@@ -3410,12 +3638,14 @@ La Exhalación Larga es una práctica breve y guiada de respiración con una sol
     
   </div>
 </article>
-<article class="card" data-cat="Breathing" data-slug="lions-breath">
+<article class="card" data-cat="Breathing" data-slug="lions-breath" data-dur="194" data-needs="wiggly angry" data-energy="up">
   <button class="thumb" data-video="enchilada-media/med/video/lions-breath.mp4" data-slug="lions-breath" aria-label="Play Lion&#x27;s Breath">
     <img src="enchilada-media/med/img/lions-breath.jpg" alt=""><span class="play"></span>
     <span class="badge b-r3">ROUND 3 · REBUILD IN PROGRESS</span>
+    <span class="dur" aria-hidden="true">3:14</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="lions-breath" aria-pressed="false" aria-label="Pin Lion's Breath to favorites">☆</button>
     <h2>Lion&#x27;s Breath</h2>
     <div class="tags"><span class="tag">Release · 2 min</span><span class="tag">194s</span></div>
     <p>Big breath in, then roar it out with your tongue out. Great for shaking off frustration.</p>
@@ -3532,12 +3762,14 @@ La Respiración del León es una práctica breve y guiada de respiración con un
     
   </div>
 </article>
-<article class="card" data-cat="Breathing" data-slug="bunny-breaths">
+<article class="card" data-cat="Breathing" data-slug="bunny-breaths" data-dur="201" data-needs="focus" data-energy="down">
   <button class="thumb" data-video="enchilada-media/med/video/bunny-breaths.mp4" data-slug="bunny-breaths" aria-label="Play Bunny Breaths">
     <img src="enchilada-media/med/img/bunny-breaths.jpg" alt=""><span class="play"></span>
     <span class="badge b-r3">ROUND 3 · REBUILD IN PROGRESS</span>
+    <span class="dur" aria-hidden="true">3:21</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="bunny-breaths" aria-pressed="false" aria-label="Pin Bunny Breaths to favorites">☆</button>
     <h2>Bunny Breaths</h2>
     <div class="tags"><span class="tag">Focus · 2 min</span><span class="tag">201s</span></div>
     <p>Three quick sniffs in like a curious bunny, then one long breath out.</p>
@@ -3654,12 +3886,14 @@ Respiraciones de Conejito es una práctica breve y guiada de respiración con fo
     
   </div>
 </article>
-<article class="card" data-cat="Breathing" data-slug="snake-breath">
+<article class="card" data-cat="Breathing" data-slug="snake-breath" data-dur="204" data-needs="loud angry" data-energy="down">
   <button class="thumb" data-video="enchilada-media/med/video/snake-breath.mp4" data-slug="snake-breath" aria-label="Play Snake Breath">
     <img src="enchilada-media/med/img/snake-breath.jpg" alt=""><span class="play"></span>
     <span class="badge b-r3">ROUND 3 · REBUILD IN PROGRESS</span>
+    <span class="dur" aria-hidden="true">3:24</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="snake-breath" aria-pressed="false" aria-label="Pin Snake Breath to favorites">☆</button>
     <h2>Snake Breath</h2>
     <div class="tags"><span class="tag">Calm down · 2 min</span><span class="tag">204s</span></div>
     <p>A long, slow hiss on the way out. Great for cooling down big energy.</p>
@@ -3779,12 +4013,14 @@ La Respiración de la Serpiente es una práctica breve y guiada de respiración 
     
   </div>
 </article>
-<article class="card" data-cat="Breathing" data-slug="star-breath">
+<article class="card" data-cat="Breathing" data-slug="star-breath" data-dur="221" data-needs="focus" data-energy="down">
   <button class="thumb" data-video="enchilada-media/med/video/star-breath.mp4" data-slug="star-breath" aria-label="Play Star Breath">
     <img src="enchilada-media/med/img/star-breath.jpg" alt=""><span class="play"></span>
     <span class="badge b-r3">ROUND 3 · REBUILD IN PROGRESS</span>
+    <span class="dur" aria-hidden="true">3:41</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="star-breath" aria-pressed="false" aria-label="Pin Star Breath to favorites">☆</button>
     <h2>Star Breath</h2>
     <div class="tags"><span class="tag">Focus · 2 min</span><span class="tag">221s</span></div>
     <p>Trace a star shape in the air with your finger while you breathe, one point per count.</p>
@@ -3906,12 +4142,14 @@ La Respiración de la Estrella es una práctica breve y guiada de respiración m
     
   </div>
 </article>
-<article class="card" data-cat="Breathing" data-slug="starfish-breath">
+<article class="card" data-cat="Breathing" data-slug="starfish-breath" data-dur="215" data-needs="focus wiggly" data-energy="down">
   <button class="thumb" data-video="enchilada-media/med/video/starfish-breath.mp4" data-slug="starfish-breath" aria-label="Play Starfish Breath">
     <img src="enchilada-media/med/img/starfish-breath.jpg" alt=""><span class="play"></span>
     <span class="badge b-r3">ROUND 3 · REBUILD IN PROGRESS</span>
+    <span class="dur" aria-hidden="true">3:35</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="starfish-breath" aria-pressed="false" aria-label="Pin Starfish Breath to favorites">☆</button>
     <h2>Starfish Breath</h2>
     <div class="tags"><span class="tag">Calm down · 2 min</span><span class="tag">215s</span></div>
     <p>Trace your fingers like starfish arms, breathing in going up, out going down.</p>
@@ -4031,12 +4269,14 @@ La Respiración de la Estrella de Mar es una práctica breve y guiada de respira
     
   </div>
 </article>
-<article class="card" data-cat="Breathing" data-slug="candle-breath">
+<article class="card" data-cat="Breathing" data-slug="candle-breath" data-dur="198" data-needs="loud sad" data-energy="down">
   <button class="thumb" data-video="enchilada-media/med/video/candle-breath.mp4" data-slug="candle-breath" aria-label="Play Candle Breath">
     <img src="enchilada-media/med/img/candle-breath.jpg" alt=""><span class="play"></span>
     <span class="badge b-r3">ROUND 3 · REBUILD IN PROGRESS</span>
+    <span class="dur" aria-hidden="true">3:18</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="candle-breath" aria-pressed="false" aria-label="Pin Candle Breath to favorites">☆</button>
     <h2>Candle Breath</h2>
     <div class="tags"><span class="tag">Calm down · 2 min</span><span class="tag">198s</span></div>
     <p>Smell an imaginary flower in, blow out a candle slow enough not to blow it over.</p>
@@ -4157,12 +4397,14 @@ La Respiración de la Vela es una práctica breve y guiada de respiración con u
     
   </div>
 </article>
-<article class="card" data-cat="Breathing" data-slug="volcano-breath">
+<article class="card" data-cat="Breathing" data-slug="volcano-breath" data-dur="203" data-needs="angry wiggly" data-energy="down">
   <button class="thumb" data-video="enchilada-media/med/video/volcano-breath.mp4" data-slug="volcano-breath" aria-label="Play Volcano Breath">
     <img src="enchilada-media/med/img/volcano-breath.jpg" alt=""><span class="play"></span>
     <span class="badge b-r3">ROUND 3 · REBUILD IN PROGRESS</span>
+    <span class="dur" aria-hidden="true">3:23</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="volcano-breath" aria-pressed="false" aria-label="Pin Volcano Breath to favorites">☆</button>
     <h2>Volcano Breath</h2>
     <div class="tags"><span class="tag">Release · 2 min</span><span class="tag">203s</span></div>
     <p>Arms rise like a volcano filling with energy, then release it all in one big breath out.</p>
@@ -4281,12 +4523,14 @@ La Respiración del Volcán es una práctica breve y guiada de respiración con 
     
   </div>
 </article>
-<article class="card" data-cat="Breathing" data-slug="ocean-breath">
+<article class="card" data-cat="Breathing" data-slug="ocean-breath" data-dur="205" data-needs="loud sad" data-energy="down">
   <button class="thumb" data-video="enchilada-media/med/video/ocean-breath.mp4" data-slug="ocean-breath" aria-label="Play Ocean Breath">
     <img src="enchilada-media/med/img/ocean-breath.jpg" alt=""><span class="play"></span>
     <span class="badge b-r3">ROUND 3 · REBUILD IN PROGRESS</span>
+    <span class="dur" aria-hidden="true">3:25</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="ocean-breath" aria-pressed="false" aria-label="Pin Ocean Breath to favorites">☆</button>
     <h2>Ocean Breath</h2>
     <div class="tags"><span class="tag">Calm down · 2 min</span><span class="tag">205s</span></div>
     <p>A gentle wave sound on both the in-breath and out-breath, like ocean waves rolling in and out.</p>
@@ -4404,12 +4648,14 @@ La Respiración del Océano es una práctica breve y guiada de respiración con 
     
   </div>
 </article>
-<article class="card" data-cat="Breathing" data-slug="hot-cocoa-breath">
+<article class="card" data-cat="Breathing" data-slug="hot-cocoa-breath" data-dur="202" data-needs="sad" data-energy="down">
   <button class="thumb" data-video="enchilada-media/med/video/hot-cocoa-breath.mp4" data-slug="hot-cocoa-breath" aria-label="Play Hot Cocoa Breath">
     <img src="enchilada-media/med/img/hot-cocoa-breath.jpg" alt=""><span class="play"></span>
     <span class="badge b-r3">ROUND 3 · REBUILD IN PROGRESS</span>
+    <span class="dur" aria-hidden="true">3:22</span>
   </button>
   <div class="body">
+    <button class="pin" data-pin="hot-cocoa-breath" aria-pressed="false" aria-label="Pin Hot Cocoa Breath to favorites">☆</button>
     <h2>Hot Cocoa Breath</h2>
     <div class="tags"><span class="tag">Calm down · 2 min</span><span class="tag">202s</span></div>
     <p>Smell the hot cocoa in slow, then cool it down with a long breath out.</p>
@@ -4549,7 +4795,42 @@ La Respiración del Chocolate Caliente es una práctica breve y guiada de respir
 <tr><td>SEL tools missing a standalone ES script file</td><td>40</td></tr>
 </table>
 </main>
-<div id="player"><button id="pclose" aria-label="Close">×</button><video id="pvideo" controls playsinline></video></div>
+<div id="player"><button id="pclose" aria-label="Close">×</button><video id="pvideo" controls playsinline></video>
+<div id="pfallback" role="alert">
+  <div class="pf-card">
+    <img id="pf-img" alt="">
+    <h3 id="pf-title"></h3>
+    <p>The video could not load — no dead screens here. This is the tool&rsquo;s picture and its words. Read them aloud, slowly, the way Gani would.</p>
+    <div id="pf-narration" class="pf-narr"></div>
+    <button id="pf-retry">↻ Try the video again</button>
+  </div>
+</div>
+</div>
+<div id="hold" role="dialog" aria-label="Hold the calm">
+  <div class="hold-inner">
+    <div id="hold-ball" aria-hidden="true"></div>
+    <div class="hold-timerwrap" aria-hidden="true">
+      <svg viewBox="0 0 100 100" width="120" height="120"><circle class="ht-bg" cx="50" cy="50" r="45"></circle><circle id="ht-fg" cx="50" cy="50" r="45"></circle></svg>
+      <span id="ht-num">1:00</span>
+    </div>
+    <p id="hold-word">Still and quiet. Breathe with the ball.</p>
+    <div class="hold-actions">
+      <button id="hold-again">↺ Again</button>
+      <button id="hold-done">✓ Done</button>
+    </div>
+  </div>
+</div>
+<div id="sharemodal" role="dialog" aria-modal="true" aria-labelledby="sm-h">
+  <div class="sm-card">
+    <button id="sm-close" aria-label="Close">×</button>
+    <h2 id="sm-h">Leave this for your substitute</h2>
+    <p>Scan the code — or open the link — and the board opens straight onto <strong>your favorites and today&rsquo;s routines</strong>. No login, no tour, nothing to explain.</p>
+    <canvas id="sm-qr" width="264" height="264"></canvas>
+    <input id="sm-link" readonly aria-label="Substitute link">
+    <br><button id="sm-copy">Copy link</button>
+    <p class="sm-note">The link carries only your favorite tools and routine picks — teacher choices, stored on the device. Nothing about any child is ever stored or shared.</p>
+  </div>
+</div>
 <script>
 const CUES = {};
 CUES["cozy-place"] = [[5.0, 7.2, "Hi, friends. Gani here."], [7.2, 11.28, "Sit tall in your chair. Feet flat on the floor."], [11.28, 15.6, "Hands resting in your lap. Shoulders soft."], [15.6, 21.12, "Take one slow breath with me\u2026 and let it go."], [21.12, 24.72, "Now close your eyes \u2014 or just look down low."], [24.72, 29.65, "We are going to visit a place in your mind \u2014 your cozy place."], [29.65, 33.01, "A place where you feel safe and calm."], [33.01, 35.97, "It can be real, or one you make up."], [35.97, 38.21, "Picture your cozy place."], [38.21, 42.21, "What do you see? Colors\u2026 light\u2026"], [42.21, 44.77, "the shapes of things you love."], [44.77, 47.41, "What sounds live in your place?"], [47.41, 52.69, "Soft sounds. Quiet sounds. Just listen."], [52.69, 55.27, "What does your place feel like?"], [55.27, 61.27, "Warm sun\u2026 a soft blanket\u2026 cool grass under your feet\u2026"], [61.27, 64.47, "What does the air smell like in your place?"], [64.47, 68.47, "Breathe it in, slow and easy."], [68.47, 71.83, "Stay in your place, and breathe with me."], [71.83, 81.76, "Breathe in\u2026 two, three, four. Breathe out\u2026 two, three, four."], [82.25, 84.89, "Your cozy place stays with you."], [84.89, 88.49, "You can visit any time you need a quiet minute."], [88.49, 91.29, "When you are ready, open your eyes."], [91.29, 95.04, "Wiggle your fingers. Ready to learn."]];
@@ -4618,5 +4899,691 @@ document.querySelectorAll('.thumb').forEach(b => b.addEventListener('click', () 
   pv.src = b.dataset.video; player.classList.add('open'); pv.play();
 }));
 document.getElementById('pclose').addEventListener('click', () => { pv.pause(); pv.removeAttribute('src'); pv.load(); player.classList.remove('open'); });
+</script>
+<script>
+// Minimal QR encoder: byte mode, error-correction level M, versions 1-9.
+// Pure function: makeMatrix(text) -> { size, modules } where modules[row][col] is 0/1.
+// Verified against the python-qrcode reference implementation (see test notes).
+const QRGen = (() => {
+  const TOTAL_CW = {1:26, 2:44, 3:70, 4:100, 5:134, 6:172, 7:196, 8:242, 9:292};
+  // version -> [ec codewords per block, [[block count, data codewords per block], ...]] (level M)
+  const EC_TABLE = {
+    1: [10, [[1, 16]]], 2: [16, [[1, 28]]], 3: [26, [[1, 44]]], 4: [18, [[2, 32]]],
+    5: [24, [[2, 43]]], 6: [16, [[4, 27]]], 7: [18, [[4, 31]]], 8: [22, [[2, 38], [2, 39]]],
+    9: [22, [[3, 36], [2, 37]]]
+  };
+  const ALIGN = {2:[6,18], 3:[6,22], 4:[6,26], 5:[6,30], 6:[6,34], 7:[6,22,38], 8:[6,24,42], 9:[6,26,46]};
+  const REMAINDER = {1:0, 2:7, 3:7, 4:7, 5:7, 6:7, 7:0, 8:0, 9:0};
+
+  // Galois field GF(256), primitive polynomial 0x11D
+  const EXP = new Array(512), LOG = new Array(256);
+  (function () {
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      EXP[i] = x; LOG[x] = i;
+      x <<= 1; if (x & 0x100) x ^= 0x11D;
+    }
+    for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  })();
+  const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+
+  function rsGenerator(deg) {
+    let poly = [1];
+    for (let i = 0; i < deg; i++) {
+      const next = new Array(poly.length + 1).fill(0);
+      for (let j = 0; j < poly.length; j++) {
+        next[j] ^= gfMul(poly[j], EXP[i]);       // multiply by alpha^i (constant term side)
+        next[j + 1] ^= poly[j];                  // multiply by x
+      }
+      poly = next;
+    }
+    return poly; // length deg+1, highest degree first? -> coefficients for x^deg .. x^0
+  }
+  function rsEncode(data, gen, ecLen) {
+    // gen from rsGenerator: coefficients ordered highest-degree first, gen[0] == 1
+    const res = new Array(ecLen).fill(0);
+    for (const b of data) {
+      const factor = b ^ res.shift();
+      res.push(0);
+      if (factor !== 0) {
+        // gen is constant-first [g0..gDeg]; the shift register wants [g_{deg-1}..g0]
+        for (let i = 0; i < ecLen; i++) res[i] ^= gfMul(gen[ecLen - 1 - i], factor);
+      }
+    }
+    return res;
+  }
+
+  function encodeData(bytes, version) {
+    const [ecLen, groups] = EC_TABLE[version];
+    const dataCwTotal = groups.reduce((s, [n, d]) => s + n * d, 0);
+    const bits = [];
+    const push = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+    push(0b0100, 4);            // byte mode
+    push(bytes.length, 8);      // length (versions 1-9, level M: 8 bits)
+    for (const b of bytes) push(b, 8);
+    const cap = dataCwTotal * 8;
+    const term = Math.min(4, cap - bits.length);
+    for (let i = 0; i < term; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    const dataBytes = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let v = 0; for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+      dataBytes.push(v);
+    }
+    const pads = [0xEC, 0x11];
+    for (let p = 0; dataBytes.length < dataCwTotal; p++) dataBytes.push(pads[p % 2]);
+    // Split into blocks and compute EC
+    const blocks = [], ecBlocks = [];
+    let off = 0;
+    const gen = rsGenerator(ecLen);
+    for (const [count, dlen] of groups) {
+      for (let k = 0; k < count; k++) {
+        const block = dataBytes.slice(off, off + dlen); off += dlen;
+        blocks.push(block);
+        ecBlocks.push(rsEncode(block, gen, ecLen));
+      }
+    }
+    // Interleave
+    const out = [];
+    const maxD = Math.max(...blocks.map(b => b.length));
+    for (let i = 0; i < maxD; i++) for (const b of blocks) if (i < b.length) out.push(b[i]);
+    for (let i = 0; i < ecLen; i++) for (const eb of ecBlocks) out.push(eb[i]);
+    // To bit stream + remainder bits
+    const stream = [];
+    for (const b of out) push2(stream, b);
+    function push2(arr, byte) { for (let i = 7; i >= 0; i--) arr.push((byte >>> i) & 1); }
+    for (let i = 0; i < REMAINDER[version]; i++) stream.push(0);
+    return stream;
+  }
+
+  function buildMatrix(version, stream, mask) {
+    const size = version * 4 + 17;
+    const m = Array.from({ length: size }, () => new Array(size).fill(0));
+    const fn = Array.from({ length: size }, () => new Array(size).fill(false));
+    const setF = (x, y, v) => { if (x >= 0 && x < size && y >= 0 && y < size) { m[y][x] = v; fn[y][x] = true; } };
+    // Timing
+    for (let i = 0; i < size; i++) { setF(i, 6, i % 2 === 0 ? 1 : 0); setF(6, i, i % 2 === 0 ? 1 : 0); }
+    // Finder + separators
+    const finder = (cx, cy) => {
+      for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+        const x = cx + dx, y = cy + dy;
+        if (x < 0 || x >= size || y < 0 || y >= size) continue;
+        const d = Math.max(Math.abs(dx), Math.abs(dy));
+        setF(x, y, (d !== 2 && d !== 4) ? 1 : 0);
+      }
+    };
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+    // Alignment
+    const centers = ALIGN[version] || [];
+    for (const cy of centers) for (const cx of centers) {
+      if ((cx === 6 && cy === 6) || (cx === size - 7 && cy === 6) || (cx === 6 && cy === size - 7)) continue;
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+        setF(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1 ? 1 : 0);
+      }
+    }
+    // Version info (V >= 7)
+    if (version >= 7) {
+      let rem = version;
+      for (let i = 0; i < 12; i++) rem = (rem << 1) ^ (((rem >>> 11) & 1) * 0x1F25);
+      const bits = (version << 12) | rem;
+      for (let i = 0; i < 18; i++) {
+        const bit = (bits >>> i) & 1;
+        setF(size - 11 + (i % 3), Math.floor(i / 3), bit);
+        setF(Math.floor(i / 3), size - 11 + (i % 3), bit);
+      }
+    }
+    // Format bits (drawn before data placement so the cells are marked function)
+    const fdata = (0b00 << 3) | mask; // level M = 00
+    let frem = fdata;
+    for (let i = 0; i < 10; i++) frem = (frem << 1) ^ (((frem >>> 9) & 1) * 0x537);
+    const fbits = ((fdata << 10) | frem) ^ 0x5412;
+    const getBit = (v, i) => (v >>> i) & 1;
+    for (let i = 0; i <= 5; i++) setF(8, i, getBit(fbits, i));
+    setF(8, 7, getBit(fbits, 6)); setF(8, 8, getBit(fbits, 7)); setF(7, 8, getBit(fbits, 8));
+    for (let i = 9; i < 15; i++) setF(14 - i, 8, getBit(fbits, i));
+    for (let i = 0; i < 8; i++) setF(size - 1 - i, 8, getBit(fbits, i));
+    for (let i = 8; i < 15; i++) setF(8, size - 15 + i, getBit(fbits, i));
+    setF(8, size - 8, 1); // dark module
+    // Place data bits (zigzag), applying mask to data modules
+    const maskBit = (mask, x, y) => {
+      switch (mask) {
+        case 0: return (x + y) % 2 === 0;
+        case 1: return y % 2 === 0;
+        case 2: return x % 3 === 0;
+        case 3: return (x + y) % 3 === 0;
+        case 4: return (Math.floor(y / 2) + Math.floor(x / 3)) % 2 === 0;
+        case 5: return ((x * y) % 2) + ((x * y) % 3) === 0;
+        case 6: return (((x * y) % 2) + ((x * y) % 3)) % 2 === 0;
+        case 7: return (((x + y) % 2) + ((x * y) % 3)) % 2 === 0;
+      }
+      return false;
+    };
+    let idx = 0;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      const upward = ((right + 1) & 2) === 0;
+      for (let vert = 0; vert < size; vert++) {
+        const y = upward ? size - 1 - vert : vert;
+        for (let j = 0; j < 2; j++) {
+          const x = right - j;
+          if (fn[y][x]) continue;
+          let bit = idx < stream.length ? stream[idx] : 0;
+          idx++;
+          if (maskBit(mask, x, y)) bit ^= 1;
+          m[y][x] = bit;
+        }
+      }
+    }
+    return m;
+  }
+
+  function penalty(m) {
+    const size = m.length;
+    let score = 0;
+    // Rule 1: runs
+    const runScore = (line) => {
+      let s = 0, run = 1;
+      for (let i = 1; i <= line.length; i++) {
+        if (i < line.length && line[i] === line[i - 1]) run++;
+        else { if (run >= 5) s += 3 + (run - 5); run = 1; }
+      }
+      return s;
+    };
+    for (let y = 0; y < size; y++) score += runScore(m[y]);
+    for (let x = 0; x < size; x++) score += runScore(m.map(r => r[x]));
+    // Rule 2: 2x2 blocks
+    for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++) {
+      const v = m[y][x];
+      if (v === m[y][x + 1] && v === m[y + 1][x] && v === m[y + 1][x + 1]) score += 3;
+    }
+    // Rule 3: finder-like patterns
+    const patA = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0], patB = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+    const countPat = (line) => {
+      let s = 0;
+      for (let i = 0; i + 11 <= line.length; i++) {
+        const win = line.slice(i, i + 11);
+        if (win.every((v, j) => v === patA[j]) || win.every((v, j) => v === patB[j])) s += 40;
+      }
+      return s;
+    };
+    for (let y = 0; y < size; y++) score += countPat(m[y]);
+    for (let x = 0; x < size; x++) score += countPat(m.map(r => r[x]));
+    // Rule 4: dark ratio
+    let dark = 0; for (const row of m) for (const v of row) dark += v;
+    const total = size * size;
+    const k = Math.ceil(Math.abs(dark * 20 - total * 10) / total) - 1;
+    score += Math.max(0, k) * 10;
+    return score;
+  }
+
+  function makeMatrix(text) {
+    const bytes = Array.from(new TextEncoder().encode(text));
+    let version = 0;
+    for (let v = 1; v <= 9; v++) {
+      const dataCw = EC_TABLE[v][1].reduce((s, [n, d]) => s + n * d, 0);
+      if (bytes.length <= dataCw - 2) { version = v; break; }
+    }
+    if (!version) return null; // too long for versions 1-9 level M
+    const stream = encodeData(bytes, version);
+    let best = null, bestScore = Infinity, bestMask = 0;
+    for (let mask = 0; mask < 8; mask++) {
+      const m = buildMatrix(version, stream, mask);
+      const s = penalty(m);
+      if (s < bestScore) { bestScore = s; best = m; bestMask = mask; }
+    }
+    return { size: version * 4 + 17, modules: best, version, mask: bestMask };
+  }
+
+  return { makeMatrix };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = QRGen;
+
+
+/* ===== UX upgrade (Dec 5, 2026): quick-start home, need-first nav, routines,
+   hold screen, kiosk controls, offline resilience, substitute share.
+   PRIVACY: everything stored here is the TEACHER's own state on this device
+   (favorites, recents, routine picks, display prefs) in localStorage only.
+   No accounts, no child data, no points or streaks — ever. ===== */
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const player = $('player'), pv = $('pvideo');
+
+  /* ---------- tool index (DOM order = card order) ---------- */
+  const TOOLS = [];
+  const bySlug = {};
+  document.querySelectorAll('article.card').forEach((card) => {
+    const slug = card.dataset.slug;
+    const thumb = card.querySelector('.thumb');
+    const t = {
+      slug,
+      title: card.querySelector('h2').textContent.trim(),
+      video: thumb.dataset.video,
+      img: thumb.querySelector('img').getAttribute('src'),
+      dur: parseInt(card.dataset.dur || '0', 10),
+      needs: (card.dataset.needs || '').split(' ').filter(Boolean),
+      energy: card.dataset.energy || 'down',
+      card, thumb,
+    };
+    TOOLS.push(t); bySlug[slug] = t;
+  });
+  const fmtDur = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+
+  /* ---------- teacher state (this device only) ---------- */
+  const LS = { favs: 'enchilada.favs', recents: 'enchilada.recents', routines: 'enchilada.routines', bright: 'enchilada.bright', fs: 'enchilada.fs' };
+  const load = (k, dflt) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : dflt; } catch (e) { return dflt; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const ROUTINE_KEYS = ['morning', 'recess', 'eod'];
+  const ROUTINE_LABELS = { morning: '🌅 Morning', recess: '🤸 After recess', eod: '🌙 End of day' };
+  const SLOT_LABELS = ['1 · Move', '2 · Breathe', '3 · Stillness'];
+  const DEFAULT_ROUTINES = {
+    morning: ['stop-and-go-brain-builder', 'star-breath', 'the-forest-walk'],
+    recess: ['lions-breath', 'long-breath-out', 'cloud-watching'],
+    eod: ['starfish-breath', 'ocean-breath', 'peaceful-place'],
+  };
+  const state = {
+    favs: load(LS.favs, []),
+    recents: load(LS.recents, []),
+    routines: Object.assign({}, DEFAULT_ROUTINES, load(LS.routines, {})),
+    bright: load(LS.bright, false),
+    fs: load(LS.fs, false),
+    current: null, queue: [], history: [], routine: null,
+  };
+  ROUTINE_KEYS.forEach((k) => { if (!Array.isArray(state.routines[k]) || state.routines[k].length !== 3) state.routines[k] = DEFAULT_ROUTINES[k].slice(); });
+  state.favs = state.favs.filter((s) => bySlug[s]);
+  state.recents = state.recents.filter((s) => bySlug[s]);
+
+  /* ---------- substitute share state in the URL ---------- */
+  const params = new URLSearchParams(location.search);
+  if (params.has('f') || params.has('r')) {
+    const idxToSlug = (str) => (str || '').split(',').map((x) => parseInt(x, 10)).filter((n) => Number.isInteger(n) && TOOLS[n]).map((n) => TOOLS[n].slug);
+    if (params.has('f')) { state.favs = idxToSlug(params.get('f')); save(LS.favs, state.favs); }
+    if (params.has('r')) {
+      const parts = (params.get('r') || '').split(';');
+      ROUTINE_KEYS.forEach((k, i) => { const arr = idxToSlug(parts[i]); if (arr.length === 3) state.routines[k] = arr; });
+      save(LS.routines, state.routines);
+    }
+  }
+  if (params.get('sub') === '1') document.body.classList.add('sub-mode');
+
+  /* ---------- service worker + offline precache ---------- */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').then(() => requestPrecache()).catch(() => {}); });
+    navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.type === 'PRECACHED_MEDIA') refreshOfflineDots(); });
+  }
+  function priorityMediaURLs() {
+    const set = new Set();
+    const add = (slug) => { const t = bySlug[slug]; if (t) { set.add(t.video); set.add(t.img); } };
+    state.favs.forEach(add);
+    ROUTINE_KEYS.forEach((k) => state.routines[k].forEach(add));
+    state.recents.slice(0, 2).forEach(add);
+    return [...set].map((u) => new URL(u, location.href).href);
+  }
+  function requestPrecache() {
+    if (!('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.ready.then((reg) => { if (reg.active) reg.active.postMessage({ type: 'PRECACHE_MEDIA', urls: priorityMediaURLs() }); }).catch(() => {});
+  }
+  function refreshOfflineDots() {
+    if (!('caches' in window)) return;
+    document.querySelectorAll('.tile[data-slug]').forEach((tile) => {
+      const t = bySlug[tile.dataset.slug]; if (!t) return;
+      caches.open('hani-media-v1').then((c) => c.match(new URL(t.video, location.href).href)).then((hit) => tile.classList.toggle('offline-ready', !!hit)).catch(() => {});
+    });
+  }
+
+  /* ---------- favorites + recents ---------- */
+  function renderPins() {
+    document.querySelectorAll('.pin[data-pin]').forEach((b) => {
+      const on = state.favs.includes(b.dataset.pin);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? '★' : '☆';
+    });
+  }
+  function togglePin(slug) {
+    const i = state.favs.indexOf(slug);
+    if (i >= 0) state.favs.splice(i, 1); else state.favs.push(slug);
+    save(LS.favs, state.favs);
+    renderPins(); renderFavs(); requestPrecache();
+  }
+  document.querySelectorAll('.pin[data-pin]').forEach((b) => b.addEventListener('click', () => togglePin(b.dataset.pin)));
+
+  function makeTile(t, hero) {
+    const b = document.createElement('button');
+    b.className = 'tile' + (hero ? ' hero' : ''); b.dataset.slug = t.slug;
+    b.setAttribute('aria-label', 'Play ' + t.title);
+    const img = document.createElement('img'); img.src = t.img; img.alt = '';
+    const off = document.createElement('span'); off.className = 't-off'; off.textContent = 'Ready offline';
+    const nm = document.createElement('span'); nm.className = 't-name'; nm.textContent = t.title;
+    const du = document.createElement('span'); du.className = 't-dur'; du.textContent = fmtDur(t.dur);
+    b.append(img, off, nm, du);
+    b.addEventListener('click', () => playTool(t.slug));
+    return b;
+  }
+  function renderFavs() {
+    const row = $('favs-row'); row.innerHTML = '';
+    if (!state.favs.length) {
+      row.innerHTML = '<p class="ux-empty">Tap the ☆ on any tool below and it lives here — one tap to play, no hunting.</p>';
+      return;
+    }
+    state.favs.forEach((s) => row.appendChild(makeTile(bySlug[s], false)));
+    refreshOfflineDots();
+  }
+  function renderRecents() {
+    const row = $('recents-row'); row.innerHTML = '';
+    if (!state.recents.length) {
+      row.innerHTML = '<p class="ux-empty">Tools you play land here, newest first — so the one that worked Tuesday is one tap away.</p>';
+      return;
+    }
+    state.recents.slice(0, 6).forEach((s, i) => row.appendChild(makeTile(bySlug[s], i === 0)));
+    refreshOfflineDots();
+  }
+  function pushRecent(slug) {
+    state.recents = [slug, ...state.recents.filter((s) => s !== slug)].slice(0, 8);
+    save(LS.recents, state.recents);
+    renderRecents();
+  }
+
+  /* ---------- need-first + time filters ---------- */
+  const active = { need: null, energy: null, time: null };
+  function applyFilters() {
+    let shown = 0;
+    TOOLS.forEach((t) => {
+      let ok = true;
+      if (active.need && !t.needs.includes(active.need)) ok = false;
+      if (active.energy && t.energy !== active.energy) ok = false;
+      if (active.time === '150' && t.dur > 150) ok = false;
+      if (active.time === '300' && t.dur > 300) ok = false;
+      if (active.time === '600min' && t.dur < 600) ok = false;
+      t.card.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    const anyFilter = active.need || active.energy || active.time;
+    document.querySelectorAll('main .grid').forEach((g) => {
+      const any = [...g.querySelectorAll('.card')].some((c) => c.style.display !== 'none');
+      const group = [g];
+      let node = g;
+      while (node.previousElementSibling && !node.previousElementSibling.matches('h2.sec')) { node = node.previousElementSibling; group.push(node); }
+      if (node.previousElementSibling) group.push(node.previousElementSibling);
+      group.forEach((n) => { n.style.display = (!anyFilter || any) ? '' : 'none'; });
+    });
+    const st = $('filter-status');
+    if (anyFilter) {
+      st.hidden = false;
+      st.textContent = shown === 0
+        ? 'Nothing matches that yet on this board — that gap is on the fill list. Tap the lit button again to see everything.'
+        : 'Showing ' + shown + ' of ' + TOOLS.length + ' tools. Tap a lit button again to see everything.';
+    } else st.hidden = true;
+    return shown;
+  }
+  function scrollToFirstShown() {
+    const t = TOOLS.find((x) => x.card.style.display !== 'none');
+    if (t) t.card.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+  document.querySelectorAll('#need-bar .need').forEach((b) => {
+    b.addEventListener('click', () => {
+      if (b.dataset.need) {
+        active.need = active.need === b.dataset.need ? null : b.dataset.need;
+        document.querySelectorAll('#need-bar .need[data-need]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.need === active.need ? 'true' : 'false'));
+      } else {
+        active.energy = active.energy === b.dataset.energy ? null : b.dataset.energy;
+        document.querySelectorAll('#need-bar .need[data-energy]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.energy === active.energy ? 'true' : 'false'));
+      }
+      if (applyFilters()) scrollToFirstShown();
+    });
+  });
+  document.querySelectorAll('#time-bar .chip').forEach((b) => {
+    b.addEventListener('click', () => {
+      const v = b.dataset.time;
+      active.time = (v === 'all' || active.time === v) ? null : v;
+      document.querySelectorAll('#time-bar .chip').forEach((x) => x.setAttribute('aria-pressed', x.dataset.time === active.time ? 'true' : 'false'));
+      if (applyFilters()) scrollToFirstShown();
+    });
+  });
+
+  /* ---------- routines ---------- */
+  function renderRoutines() {
+    const bar = $('routine-bar'); bar.innerHTML = '';
+    ROUTINE_KEYS.forEach((k) => {
+      const b = document.createElement('button');
+      b.className = 'rtn'; b.dataset.routine = k;
+      const nm = document.createElement('span'); nm.className = 'r-name'; nm.textContent = ROUTINE_LABELS[k];
+      const st = document.createElement('span'); st.className = 'r-steps';
+      st.textContent = state.routines[k].map((s) => bySlug[s] ? bySlug[s].title : s).join('  →  ');
+      const go = document.createElement('span'); go.className = 'r-go'; go.textContent = '▶ Start';
+      b.append(nm, st, go);
+      b.addEventListener('click', () => playRoutine(k));
+      bar.appendChild(b);
+    });
+  }
+  function renderRoutineEditor() {
+    const ed = $('routine-editor'); ed.innerHTML = '';
+    ROUTINE_KEYS.forEach((k) => {
+      const h = document.createElement('h3'); h.textContent = ROUTINE_LABELS[k]; ed.appendChild(h);
+      const row = document.createElement('div'); row.className = 'slot-row';
+      SLOT_LABELS.forEach((lab, i) => {
+        const l = document.createElement('label'); l.textContent = lab;
+        const sel = document.createElement('select');
+        sel.setAttribute('aria-label', ROUTINE_LABELS[k] + ' — ' + lab);
+        TOOLS.forEach((t) => {
+          const o = document.createElement('option'); o.value = t.slug; o.textContent = t.title;
+          if (state.routines[k][i] === t.slug) o.selected = true;
+          sel.appendChild(o);
+        });
+        sel.addEventListener('change', () => { state.routines[k][i] = sel.value; save(LS.routines, state.routines); renderRoutines(); requestPrecache(); });
+        row.append(l, sel);
+      });
+      ed.appendChild(row);
+    });
+    const note = document.createElement('p'); note.className = 'sub';
+    note.textContent = 'Swap any slot once — the board remembers it on this device.';
+    ed.appendChild(note);
+  }
+  $('routine-edit-toggle').addEventListener('click', () => {
+    const ed = $('routine-editor');
+    const open = ed.hidden;
+    ed.hidden = !open;
+    $('routine-edit-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) renderRoutineEditor();
+  });
+  function playRoutine(key) {
+    state.routine = key;
+    state.queue = state.routines[key].slice(1);
+    state.history = [];
+    playTool(state.routines[key][0], true);
+  }
+
+  /* ---------- player: play, fallback, hold, kiosk ---------- */
+  const pfallback = $('pfallback');
+  let wakeLock = null, watchdog = null, gapTimer = null, cursorTimer = null;
+  function keepAwake() { if ('wakeLock' in navigator) navigator.wakeLock.request('screen').then((w) => { wakeLock = w; }).catch(() => {}); }
+  function letSleep() { if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; } }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && player.classList.contains('open')) keepAwake(); });
+
+  function hideFallback() { pfallback.classList.remove('show'); }
+  function showFallback() {
+    const t = bySlug[state.current]; if (!t) return;
+    clearTimeout(watchdog);
+    $('pf-img').src = t.img;
+    $('pf-title').textContent = t.title;
+    const cues = (typeof CUES !== 'undefined' && CUES[t.slug]) ? CUES[t.slug].map((c) => c[2]).join(' ') : '';
+    $('pf-narration').textContent = cues || t.card.querySelector('.body > p').textContent;
+    pfallback.classList.add('show');
+  }
+  $('pf-retry').addEventListener('click', () => { hideFallback(); pv.load(); const p = pv.play(); if (p && p.catch) p.catch(() => showFallback()); armWatchdog(); });
+  function armWatchdog() {
+    clearTimeout(watchdog);
+    watchdog = setTimeout(() => { if (player.classList.contains('open') && pv.readyState < 2 && !pv.paused) showFallback(); }, 7000);
+  }
+  pv.addEventListener('canplay', () => { clearTimeout(watchdog); hideFallback(); });
+  pv.addEventListener('playing', () => { clearTimeout(watchdog); hideFallback(); });
+  pv.addEventListener('error', () => { if (player.classList.contains('open')) showFallback(); });
+
+  function playTool(slug, inRoutine) {
+    const t = bySlug[slug]; if (!t) return;
+    if (!inRoutine) { state.routine = null; state.queue = []; }
+    state.current = slug;
+    state.history.push(slug);
+    hideHold(); hideFallback();
+    pv.src = t.video;
+    player.classList.add('open');
+    const p = pv.play(); if (p && p.catch) p.catch(() => {});
+    pushRecent(slug);
+    keepAwake();
+    armWatchdog();
+    if (state.fs && !document.fullscreenElement) goFullscreen(document.documentElement);
+  }
+  // Legacy thumb clicks already open the player; this listener (registered after)
+  // does the bookkeeping: recents, current tool, routine cancel, wake lock.
+  TOOLS.forEach((t) => t.thumb.addEventListener('click', () => {
+    state.routine = null; state.queue = []; state.history = [t.slug];
+    state.current = t.slug;
+    hideHold(); hideFallback();
+    pushRecent(t.slug);
+    keepAwake(); armWatchdog();
+    if (state.fs && !document.fullscreenElement) goFullscreen(document.documentElement);
+  }));
+
+  function closePlayer() {
+    clearTimeout(gapTimer); clearTimeout(watchdog);
+    state.queue = []; state.routine = null;
+    hideHold(); hideFallback();
+    pv.pause(); pv.removeAttribute('src'); pv.load();
+    player.classList.remove('open');
+    letSleep();
+  }
+  $('pclose').addEventListener('click', () => { state.queue = []; state.routine = null; hideHold(); hideFallback(); letSleep(); clearTimeout(watchdog); clearTimeout(gapTimer); });
+
+  pv.addEventListener('ended', () => {
+    if (state.queue.length) {
+      const next = state.queue.shift();
+      showHold(true);
+      gapTimer = setTimeout(() => playTool(next, true), 1600);
+    } else {
+      state.routine = null;
+      showHold(false);
+    }
+  });
+
+  /* ---------- hold screen ---------- */
+  const hold = $('hold'), HOLD_SECONDS = 60;
+  let holdRAF = null, holdStart = 0;
+  function showHold(gap) {
+    hold.classList.add('open');
+    hold.querySelector('.hold-actions').style.display = gap ? 'none' : '';
+    $('hold-word').textContent = gap ? 'Next one is coming. Stay just like this.' : 'Still and quiet. Breathe with the ball.';
+    holdStart = performance.now();
+    cancelAnimationFrame(holdRAF);
+    const tick = (now) => {
+      const left = Math.max(0, HOLD_SECONDS - (now - holdStart) / 1000);
+      $('ht-fg').style.strokeDashoffset = String(283 * (1 - left / HOLD_SECONDS));
+      $('ht-num').textContent = Math.floor(left / 60) + ':' + String(Math.ceil(left % 60)).padStart(2, '0');
+      if (left > 0 && hold.classList.contains('open')) holdRAF = requestAnimationFrame(tick);
+    };
+    holdRAF = requestAnimationFrame(tick);
+    if (!gap) $('hold-done').focus();
+  }
+  function hideHold() { hold.classList.remove('open'); cancelAnimationFrame(holdRAF); }
+  $('hold-again').addEventListener('click', () => { if (state.current) playTool(state.current); });
+  $('hold-done').addEventListener('click', () => { hideHold(); closePlayer(); });
+
+  /* ---------- kiosk: fullscreen, bright room, keyboard, cursor ---------- */
+  function goFullscreen(elm) { try { const req = elm.requestFullscreen || elm.webkitRequestFullscreen; if (req) { const r = req.call(elm); if (r && r.catch) r.catch(() => {}); } } catch (e) {} }
+  function exitFullscreen() { try { const ex = document.exitFullscreen || document.webkitExitFullscreen; if (ex) { const r = ex.call(document); if (r && r.catch) r.catch(() => {}); } } catch (e) {} }
+  const btnFs = $('btn-fs');
+  function syncFsBtn() { btnFs.setAttribute('aria-pressed', document.fullscreenElement ? 'true' : 'false'); state.fs = !!document.fullscreenElement; save(LS.fs, state.fs); }
+  btnFs.addEventListener('click', () => {
+    if (document.fullscreenElement) exitFullscreen();
+    else goFullscreen(document.documentElement);
+  });
+  document.addEventListener('fullscreenchange', syncFsBtn);
+  const pTools = document.createElement('div'); pTools.className = 'p-tools';
+  const pFs = document.createElement('button'); pFs.textContent = '⛶ Full screen';
+  pFs.addEventListener('click', () => { if (document.fullscreenElement) exitFullscreen(); else goFullscreen(player); });
+  pTools.appendChild(pFs); player.appendChild(pTools);
+  player.addEventListener('mousemove', () => {
+    player.classList.remove('hide-cursor');
+    clearTimeout(cursorTimer);
+    cursorTimer = setTimeout(() => player.classList.add('hide-cursor'), 2600);
+  });
+
+  const btnBright = $('btn-bright');
+  function applyBright() { document.body.classList.toggle('bright', !!state.bright); btnBright.setAttribute('aria-pressed', state.bright ? 'true' : 'false'); }
+  btnBright.addEventListener('click', () => { state.bright = !state.bright; save(LS.bright, state.bright); applyBright(); });
+  applyBright();
+
+  function stepContext(dir) {
+    if (state.routine && dir > 0 && state.queue.length) { playTool(state.queue.shift(), true); return; }
+    if (dir < 0 && state.history.length > 1) { state.history.pop(); playTool(state.history[state.history.length - 1], !!state.routine); return; }
+    const vis = TOOLS.filter((t) => t.card.style.display !== 'none');
+    const i = vis.findIndex((t) => t.slug === state.current);
+    const n = vis[(i + dir + vis.length) % vis.length];
+    if (n) playTool(n.slug);
+  }
+  let gridFocus = -1;
+  document.addEventListener('keydown', (e) => {
+    if (hold.classList.contains('open')) {
+      if (e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); $('hold-again').click(); }
+      else if (e.key === 'Escape') { e.preventDefault(); $('hold-done').click(); }
+      return;
+    }
+    if (player.classList.contains('open')) {
+      if (e.key === ' ') { e.preventDefault(); if (pv.paused) { const p = pv.play(); if (p && p.catch) p.catch(() => {}); } else pv.pause(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); stepContext(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); stepContext(-1); }
+      else if (e.key === 'Escape') { e.preventDefault(); closePlayer(); }
+      return;
+    }
+    if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key) && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
+      const vis = TOOLS.filter((t) => t.card.style.display !== 'none').map((t) => t.thumb);
+      if (!vis.length) return;
+      e.preventDefault();
+      if (e.key === 'ArrowRight') gridFocus = Math.min(vis.length - 1, gridFocus + 1);
+      if (e.key === 'ArrowLeft') gridFocus = Math.max(0, gridFocus - 1);
+      if (e.key === 'ArrowDown') gridFocus = Math.min(vis.length - 1, gridFocus + 3);
+      if (e.key === 'ArrowUp') gridFocus = Math.max(0, gridFocus - 3);
+      if (gridFocus < 0) gridFocus = 0;
+      vis[gridFocus].focus();
+    }
+  });
+
+  /* ---------- substitute share ---------- */
+  function shareURL() {
+    const idx = (s) => TOOLS.findIndex((t) => t.slug === s);
+    const f = state.favs.map(idx).filter((i) => i >= 0).join(',');
+    const r = ROUTINE_KEYS.map((k) => state.routines[k].map(idx).join(',')).join(';');
+    return location.origin + location.pathname + '?sub=1&f=' + f + '&r=' + r;
+  }
+  function drawQR(canvas, text) {
+    const ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const res = QRGen.makeMatrix(text);
+    if (!res) { ctx.fillStyle = '#17122e'; ctx.font = 'bold 16px sans-serif'; ctx.fillText('Use the copy link below instead.', 18, 40); return; }
+    const quiet = 4, cells = res.size + quiet * 2;
+    const scale = Math.max(1, Math.floor(canvas.width / cells));
+    const off = Math.floor((canvas.width - scale * cells) / 2);
+    ctx.fillStyle = '#000';
+    res.modules.forEach((row, y) => row.forEach((v, x) => { if (v) ctx.fillRect(off + (x + quiet) * scale, off + (y + quiet) * scale, scale, scale); }));
+  }
+  $('btn-share').addEventListener('click', () => {
+    const url = shareURL();
+    $('sm-link').value = url;
+    drawQR($('sm-qr'), url);
+    $('sharemodal').classList.add('open');
+  });
+  $('sm-close').addEventListener('click', () => $('sharemodal').classList.remove('open'));
+  $('sharemodal').addEventListener('click', (e) => { if (e.target === $('sharemodal')) $('sharemodal').classList.remove('open'); });
+  $('sm-copy').addEventListener('click', () => {
+    const inp = $('sm-link'); inp.select();
+    const done = () => { $('sm-copy').textContent = '✓ Copied'; setTimeout(() => { $('sm-copy').textContent = 'Copy link'; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value).then(done).catch(() => { document.execCommand('copy'); done(); });
+    else { document.execCommand('copy'); done(); }
+  });
+
+  /* ---------- first render ---------- */
+  renderPins(); renderFavs(); renderRecents(); renderRoutines();
+  requestPrecache();
+})();
+
 </script>
 </body></html>
